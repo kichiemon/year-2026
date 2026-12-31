@@ -2,6 +2,9 @@
 """Render site/index.html from data/archive.json + data/narrative.json.
 
 Static output, no build step, no dependencies. Run after collect.py/narrate.py.
+
+Design: Data book (数字の台帳) — the page leads with what shipped, and puts
+machine activity (sessions, tokens) underneath as cause, not achievement.
 """
 from __future__ import annotations
 
@@ -16,6 +19,11 @@ OUT = os.path.join(ROOT, "site", "index.html")
 
 MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July",
                "August", "September", "October", "November", "December"]
+
+STATUS_EN = {
+    "現在ストア未掲載": "Not on the App Store",
+    "App Store 審査中": "In review",
+}
 
 
 def n(v: int) -> str:
@@ -45,6 +53,34 @@ stats = ARCHIVE["stats"]
 months = ARCHIVE["months"]
 peak = max(m["tool_calls"] for m in months) or 1
 
+dir_apps = ARCHIVE["app_directory"]
+in_review = [a for a in dir_apps if "審査" in a["status"]]
+not_listed = [a for a in dir_apps if "審査" not in a["status"]]
+live = 0
+scaffolded = stats["apps_scaffolded"]
+
+# --- the funnel: what happened to the apps, computed from the archive
+funnel_src = [
+    (scaffolded, "iOS apps scaffolded", "Nov–Dec"),
+    (len(dir_apps), "listed on apps.kichiemon.dev", ""),
+    (len(in_review), "in App Store review", "— " + ", ".join(a["name"] for a in in_review)),
+    (live, "live on the App Store", ""),
+]
+funnel_rows = []
+for count, label, note in funnel_src:
+    pct = round(100 * count / scaffolded, 1) if scaffolded else 0
+    note_html = f' <span class="fn">{esc(note)}</span>' if note else ""
+    if count:
+        bar = f'<span class="ftrack" aria-hidden="true"><span class="fb" style="--w:{max(pct, 0.8)}%"></span></span>'
+    else:
+        bar = '<span class="ftrack" aria-hidden="true"></span>'
+    funnel_rows.append(
+        f'\n      <div class="frow">'
+        f'<span class="fv">{n(count)}</span>'
+        f'<span class="fl">{esc(label)}{note_html}</span>'
+        f'{bar}</div>'
+    )
+
 # --- month ledger rows
 rows = []
 for m in months:
@@ -61,6 +97,17 @@ for m in months:
         <td class="bar-cell"><span class="bar" style="--w:{pct}%"></span></td>
       </tr>""")
 
+totals_row = f"""
+        <tr>
+          <th scope="row">Total</th>
+          <td class="num">{n(stats['agent_sessions'])}</td>
+          <td class="num">{n(stats['agent_messages'])}</td>
+          <td class="num">{n(stats['tool_calls'])}</td>
+          <td class="num">{short(stats['input_tokens'])}</td>
+          <td class="num">{short(stats['output_tokens'])}</td>
+          <td class="bar-cell"></td>
+        </tr>"""
+
 # --- apps wall
 app_months = []
 for group in ARCHIVE["daily_apps"]:
@@ -76,9 +123,9 @@ dir_rows = "".join(
     f"""
       <tr>
         <th scope="row">{esc(a['name'])}</th>
-        <td>{esc(a['tagline'])}</td>
-        <td class="status">{esc(a['status'].replace('現在ストア', '').replace('App Store ', 'App Store '))}</td>
-      </tr>""" for a in ARCHIVE["app_directory"])
+        <td class="tagline" lang="ja">{esc(a['tagline'])}</td>
+        <td class="status{' is-review' if '審査' in a['status'] else ''}">{esc(STATUS_EN.get(a['status'], a['status']))}</td>
+      </tr>""" for a in dir_apps)
 
 sites = "".join(
     f"""
@@ -94,48 +141,18 @@ tools = "".join(
         <span>{esc(t['what'])}</span>
       </li>""" for t in ARCHIVE["tools"])
 
-themes = "".join(
-    f"""
-      <article class="theme">
-        <h3>{esc(t['title'])}</h3>
-        <p>{esc(t['body'])}</p>
-      </article>""" for t in NARR["themes"])
+intro_html = "".join("<p>" + esc(p) + "</p>" for p in NARR["intro"] if p.strip())
 
-month_notes = "".join(
-    f"""
-      <li>
-        <span class="note-month">{esc(month_label(k))}</span>
-        <span class="note-text">{esc(v)}</span>
-      </li>""" for k, v in NARR["months"].items())
-
-ledger = [
-    (n(stats["agent_sessions"]), "agent sessions"),
+machine = [
+    (n(stats["agent_sessions"]), "sessions"),
     (n(stats["agent_messages"]), "messages"),
     (n(stats["tool_calls"]), "tool calls"),
     (short(stats["input_tokens"]), "input tokens"),
     (short(stats["output_tokens"]), "output tokens"),
-    (n(stats["apps_scaffolded"]), "iOS apps scaffolded"),
-    (n(len(ARCHIVE["app_directory"])), "apps on the directory"),
-    (f"{stats['cron_jobs']['enabled']}/{stats['cron_jobs']['total']}", "cron jobs live"),
-    (n(stats["skills"]), "skills"),
-    (n(stats["repos"]), "repositories"),
 ]
-ledger_html = "".join(
-    f'<div class="ledger-item"><span class="ledger-value">{esc(v)}</span><span class="ledger-label">{esc(l)}</span></div>'
-    for v, l in ledger)
-
-totals_row = f"""
-        <tr>
-          <th scope="row">Total</th>
-          <td class="num">{n(stats['agent_sessions'])}</td>
-          <td class="num">{n(stats['agent_messages'])}</td>
-          <td class="num">{n(stats['tool_calls'])}</td>
-          <td class="num">{short(stats['input_tokens'])}</td>
-          <td class="num">{short(stats['output_tokens'])}</td>
-          <td class="bar-cell"></td>
-        </tr>"""
-
-intro_html = ''.join('<p>' + esc(p) + '</p>' for p in NARR['intro'].split('\n\n') if p.strip())
+machine_html = "".join(
+    f'<div class="mrow"><span class="mv">{esc(v)}</span><span class="ml">{esc(l)}</span></div>'
+    for v, l in machine)
 
 PAGE = f"""<!DOCTYPE html>
 <html lang="en">
@@ -143,209 +160,179 @@ PAGE = f"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(NARR['headline'])} — 2026 archive</title>
-<meta name="description" content="A personal 2026 archive: 5,597 agent sessions, 146 scaffolded iOS apps, five live sites, and the numbers behind all of it.">
+<meta name="description" content="{esc(NARR['dek'])}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,600;1,6..72,300&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,600;1,6..72,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {{
     --paper: #F5EFE2;
-    --paper-deep: #EFE7D6;
+    --paper-deep: #E2D6BC;
     --ink: #1B1815;
     --ink-soft: #4A423A;
     --mute: #6A6053;
     --rule: #D6CBB6;
     --accent: #B4361D;
-    --accent-bright: #D8482A;
     --ease: cubic-bezier(0.175, 0.885, 0.32, 1.275);
   }}
 
   *, *::before, *::after {{ box-sizing: border-box; }}
-
   html {{ -webkit-text-size-adjust: 100%; }}
 
   body {{
     margin: 0;
-    background:
-      radial-gradient(ellipse 90% 60% at 15% -10%, rgba(180, 54, 29, 0.06), transparent 60%),
-      radial-gradient(ellipse 70% 50% at 95% 10%, rgba(90, 70, 40, 0.05), transparent 60%),
-      var(--paper);
+    background: var(--paper);
     color: var(--ink);
-    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 17px;
-    line-height: 1.65;
+    font-family: "Newsreader", Georgia, serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }}
 
-  .wrap {{ max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }}
+  .wrap {{ max-width: 66rem; margin: 0 auto; padding: 0 1.5rem; }}
 
   a {{ color: var(--accent); text-underline-offset: 3px; }}
-  a:hover {{ color: var(--accent-bright); }}
+  a:hover {{ color: var(--ink); }}
 
   /* ---------- masthead ---------- */
-  .masthead {{ padding: 3.5rem 0 1.5rem; }}
+  .masthead {{ padding: 2.5rem 0 0; }}
   .masthead .rule-top {{
     display: flex; justify-content: space-between; align-items: baseline;
-    border-bottom: 2px solid var(--ink); padding-bottom: 0.5rem;
-    font-family: "IBM Plex Mono", monospace; font-size: 0.75rem;
-    letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft);
+    border-bottom: 2px solid var(--ink); padding-bottom: 0.45rem;
+    font-family: "IBM Plex Mono", monospace; font-size: 0.72rem;
+    letter-spacing: 0.06em; color: var(--ink-soft);
   }}
   h1 {{
-    font-family: "Newsreader", Georgia, serif;
     font-weight: 600;
-    font-size: clamp(2.6rem, 8vw, 5.6rem);
-    line-height: 0.98;
-    letter-spacing: -0.035em;
-    margin: 1.5rem 0 0;
+    font-size: clamp(2.3rem, 6.4vw, 4.6rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    margin: 1.6rem 0 0;
     text-wrap: balance;
+    max-width: 22ch;
   }}
-  h1 em {{ font-style: italic; font-weight: 300; color: var(--accent); }}
+  .dek {{
+    font-size: clamp(1.15rem, 1.9vw, 1.4rem);
+    font-weight: 300;
+    line-height: 1.5;
+    max-width: 38rem;
+    margin: 1.1rem 0 0;
+    color: var(--ink-soft);
+  }}
 
-  /* ---------- ledger strip ---------- */
-  .ledger {{
+  /* ---------- funnel ---------- */
+  .funnel {{ margin: 2.75rem 0 0; border-top: 2px solid var(--ink); }}
+  .frow {{
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 0;
-    border-top: 1px solid var(--rule);
+    grid-template-columns: 6rem minmax(0, 1fr);
+    align-items: baseline;
+    padding: 0.85rem 0 0.95rem;
     border-bottom: 1px solid var(--rule);
-    margin: 2.5rem 0 0;
   }}
-  .ledger-item {{
-    padding: 1.1rem 0.9rem;
-    border-right: 1px solid var(--rule);
-    display: flex; flex-direction: column; gap: 0.25rem;
-  }}
-  .ledger-item:nth-child(5n) {{ border-right: 0; }}
-  .ledger-item:nth-child(-n+5) {{ border-bottom: 1px solid var(--rule); }}
-  .ledger-value {{
+  .fv {{
     font-family: "Newsreader", serif; font-weight: 600;
-    font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1; letter-spacing: -0.02em;
-    font-variant-numeric: tabular-nums;
+    font-size: clamp(2rem, 4vw, 2.7rem); line-height: 1;
+    letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
   }}
-  .ledger-label {{
-    font-family: "IBM Plex Mono", monospace; font-size: 0.68rem;
-    letter-spacing: 0.05em; text-transform: uppercase; color: var(--mute);
+  .fl {{ font-size: 1.02rem; color: var(--ink-soft); }}
+  .fn {{ font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; color: var(--mute); }}
+  .ftrack {{
+    grid-column: 2; display: block; height: 0.45rem; margin-top: 0.6rem;
+    background: var(--paper-deep); position: relative;
   }}
-
-  /* ---------- sections ---------- */
-  section {{ padding: 3.5rem 0 0; }}
-  .intro {{ padding-top: 2.25rem; }}
-  h2 {{
-    font-family: "Newsreader", serif; font-weight: 600;
-    font-size: clamp(1.7rem, 3.4vw, 2.5rem); letter-spacing: -0.025em;
-    margin: 0 0 1.5rem; line-height: 1.1;
-  }}
-  .intro p {{
-    font-family: "Newsreader", serif; font-weight: 300;
-    font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.55;
-    max-width: 44rem; color: var(--ink);
-  }}
-  .intro p:first-of-type::first-letter {{
-    float: left; font-size: 3.6rem; line-height: 0.8; padding: 0.12em 0.12em 0 0;
-    font-weight: 600; color: var(--accent);
-  }}
-
-  /* ---------- table ---------- */
-  .table-wrap {{ overflow-x: auto; }}
-  table {{
-    width: 100%; border-collapse: collapse;
-    font-variant-numeric: tabular-nums;
-  }}
-  caption {{ text-align: left; color: var(--mute); font-size: 0.85rem; padding-bottom: 0.75rem; }}
-  th, td {{ text-align: left; padding: 0.75rem 0.75rem 0.75rem 0; border-bottom: 1px solid var(--rule); }}
-  thead th {{
-    font-family: "IBM Plex Mono", monospace; font-weight: 500;
-    font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mute);
-    border-bottom: 1px solid var(--ink);
-  }}
-  tbody th {{ font-weight: 500; white-space: nowrap; }}
-  .num {{ font-family: "IBM Plex Mono", monospace; font-size: 0.9rem; white-space: nowrap; text-align: right; padding-right: 1.5rem; }}
-  .sr-only {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }}
-  tfoot th, tfoot td {{ border-bottom: 0; border-top: 2px solid var(--ink); font-weight: 600; }}
-  .bar-cell {{ width: 22%; min-width: 90px; }}
-  .bar {{
-    display: block; height: 0.55rem; width: var(--w);
-    background: linear-gradient(90deg, var(--accent-bright), var(--accent));
-    transform-origin: left; animation: grow 0.9s var(--ease) both;
+  .fb {{
+    position: absolute; inset: 0 auto 0 0; width: var(--w); min-width: 3px;
+    background: var(--accent); transform-origin: left;
+    animation: grow 0.7s var(--ease) both;
   }}
   @keyframes grow {{ from {{ transform: scaleX(0); }} to {{ transform: scaleX(1); }} }}
 
-  /* ---------- month notes ---------- */
-  .notes {{ list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; gap: 1.2rem; }}
-  .notes li {{ display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; align-items: baseline; }}
-  .note-month {{
-    font-family: "IBM Plex Mono", monospace; font-size: 0.78rem;
-    letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent);
+  /* ---------- sections ---------- */
+  section {{ padding: 3.25rem 0 0; }}
+  h2 {{
+    font-weight: 600; font-size: clamp(1.5rem, 2.6vw, 2rem);
+    letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 1.1rem;
   }}
-  .note-text {{ font-family: "Newsreader", serif; font-weight: 300; font-size: 1.08rem; }}
+  h3 {{
+    font-weight: 600; font-size: 1.1rem; letter-spacing: -0.01em;
+    margin: 1.8rem 0 0.4rem;
+  }}
+  .intro {{ padding-top: 2.5rem; }}
+  .intro p {{ max-width: 34rem; margin: 0 0 1rem; font-weight: 300; font-size: clamp(1.05rem, 1.6vw, 1.2rem); }}
+  .note {{ color: var(--mute); font-size: 0.95rem; margin: 1rem 0 0; max-width: 42rem; }}
+
+  /* ---------- machine strip ---------- */
+  .machine {{ display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }}
+  .mrow {{ padding: 1rem 0.8rem 1rem 0; border-right: 1px solid var(--rule); display: flex; flex-direction: column; gap: 0.1rem; }}
+  .mrow:last-child {{ border-right: 0; }}
+  .mrow:not(:first-child) {{ padding-left: 0.8rem; }}
+  .mv {{ font-family: "IBM Plex Mono", monospace; font-size: 1.05rem; font-variant-numeric: tabular-nums; }}
+  .ml {{ font-size: 0.88rem; color: var(--mute); }}
+
+  /* ---------- tables ---------- */
+  .table-wrap {{ overflow-x: auto; position: relative; }}
+  table {{ width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }}
+  caption {{ text-align: left; color: var(--mute); font-size: 0.95rem; padding-bottom: 0.8rem; }}
+  th, td {{ text-align: left; padding: 0.65rem 0.75rem 0.65rem 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; }}
+  thead th {{
+    font-family: "IBM Plex Mono", monospace; font-weight: 500;
+    font-size: 0.72rem; letter-spacing: 0.04em; color: var(--mute);
+    border-bottom: 1px solid var(--ink);
+  }}
+  tbody th {{ font-weight: 600; white-space: nowrap; }}
+  .num {{ font-family: "IBM Plex Mono", monospace; font-size: 0.88rem; white-space: nowrap; text-align: right; padding-right: 1.5rem; }}
+  .sr-only {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }}
+  tfoot th, tfoot td {{ border-bottom: 0; border-top: 2px solid var(--ink); }}
+  .bar-cell {{ width: 20%; min-width: 84px; }}
+  .bar {{
+    display: block; height: 0.5rem; width: var(--w);
+    background: var(--ink-soft); opacity: 0.55;
+    transform-origin: left; animation: grow 0.7s var(--ease) both;
+  }}
+  .tagline {{ font-family: "Newsreader", serif; color: var(--ink-soft); }}
+  .status.is-review {{ color: var(--accent); }}
+  .status {{ font-family: "IBM Plex Mono", monospace; font-size: 0.76rem; color: var(--mute); white-space: nowrap; }}
 
   /* ---------- apps wall ---------- */
-  .app-group {{ border-top: 1px solid var(--rule); padding: 1.4rem 0; }}
-  .app-count {{
-    font-family: "IBM Plex Mono", monospace; font-size: 0.72rem;
-    letter-spacing: 0.05em; text-transform: uppercase; color: var(--mute);
-    margin: 0 0 0.7rem;
-  }}
-  .app-count strong {{ color: var(--accent); font-weight: 600; }}
-  .app-list {{ margin: 0; line-height: 1.9; }}
-  .app-name {{
-    font-family: "IBM Plex Mono", monospace; font-size: 0.82rem;
-    display: inline-block; margin-right: 0.55rem; color: var(--ink-soft);
-  }}
-  .app-name::after {{ content: "·"; margin-left: 0.55rem; color: var(--rule); }}
-
-  /* ---------- directory ---------- */
-  .status {{ font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; color: var(--mute); white-space: nowrap; }}
+  .app-group {{ border-top: 1px solid var(--rule); padding: 1.2rem 0; }}
+  .app-count {{ margin: 0 0 0.6rem; color: var(--mute); font-size: 0.92rem; }}
+  .app-count strong {{ color: var(--ink); font-weight: 600; }}
+  .app-list {{ margin: 0; line-height: 1.85; font-family: "IBM Plex Mono", monospace; font-size: 0.8rem; color: var(--ink-soft); }}
+  .app-name {{ display: inline-block; margin-right: 0.5rem; }}
+  .app-name::after {{ content: "·"; margin-left: 0.5rem; color: var(--rule); }}
 
   /* ---------- lists ---------- */
   .plain-list {{ list-style: none; margin: 0; padding: 0; }}
   .plain-list li {{
-    padding: 1rem 0; border-bottom: 1px solid var(--rule);
-    display: grid; grid-template-columns: minmax(9rem, 13rem) 1fr; gap: 1.25rem;
-    align-items: baseline;
+    padding: 0.9rem 0; border-bottom: 1px solid var(--rule);
+    display: grid; grid-template-columns: minmax(9rem, 13rem) 1fr; gap: 1.25rem; align-items: baseline;
   }}
   .plain-list li:first-child {{ border-top: 1px solid var(--rule); }}
-  .group-head {{
-    font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 0.72rem;
-    letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute);
-    margin: 2rem 0 0.6rem;
-  }}
   .plain-list a, .plain-list strong {{ font-weight: 600; text-decoration: none; }}
   .plain-list a:hover {{ text-decoration: underline; }}
-  .plain-list span {{ color: var(--ink-soft); font-size: 0.96rem; }}
-
-  /* ---------- themes ---------- */
-  .themes {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 3.5rem; margin-top: 0.5rem; }}
-  .theme {{ border-top: 2px solid var(--ink); padding-top: 0.9rem; }}
-  .theme h3 {{
-    font-family: "Newsreader", serif; font-weight: 600;
-    font-size: 1.35rem; letter-spacing: -0.015em; margin: 0 0 0.6rem;
-  }}
-  .theme p {{ margin: 0; color: var(--ink-soft); font-size: 0.97rem; }}
+  .plain-list span {{ color: var(--ink-soft); font-size: 0.97rem; }}
 
   /* ---------- colophon ---------- */
   footer {{
-    margin-top: 5rem; padding: 2rem 0 3.5rem; border-top: 2px solid var(--ink);
-    display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem;
-    font-size: 0.9rem; color: var(--ink-soft);
+    margin-top: 4.5rem; padding: 1.8rem 0 3.5rem; border-top: 2px solid var(--ink);
+    display: grid; grid-template-columns: 1.5fr 1fr; gap: 2.5rem;
+    font-size: 0.92rem; color: var(--ink-soft);
   }}
-  footer h3 {{
-    font-family: "IBM Plex Mono", monospace; font-size: 0.7rem; font-weight: 500;
-    letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute);
-    margin: 0 0 0.5rem;
-  }}
-  footer p {{ margin: 0 0 1rem; }}
-  footer code {{ font-family: "IBM Plex Mono", monospace; font-size: 0.82rem; color: var(--ink); }}
+  footer p {{ margin: 0 0 0.9rem; }}
+  footer code {{ font-family: "IBM Plex Mono", monospace; font-size: 0.8rem; color: var(--ink); }}
+  footer h3 {{ margin-top: 0; font-size: 0.98rem; }}
+  footer ul {{ list-style: none; padding: 0; margin: 0; }}
+  footer li {{ margin-bottom: 0.35rem; }}
 
   @media (max-width: 720px) {{
-    body {{ font-size: 16px; }}
-    .notes li {{ grid-template-columns: 1fr; gap: 0.15rem; }}
-    .plain-list li {{ grid-template-columns: 1fr; gap: 0.25rem; }}
+    body {{ font-size: 17px; }}
+    .machine {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+    .mrow {{ border-right: 0; border-bottom: 1px solid var(--rule); padding-left: 0; }}
+    .mrow:not(:first-child) {{ padding-left: 0; }}
+    .plain-list li {{ grid-template-columns: 1fr; gap: 0.2rem; }}
     footer {{ grid-template-columns: 1fr; }}
-    .themes {{ grid-template-columns: 1fr; }}
-    .ledger {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
-    .ledger-item {{ padding: 0.9rem 0.7rem; border-right: 0; border-bottom: 1px solid var(--rule); }}
-    .ledger-item:nth-child(5n) {{ border-right: 0; }}
+    .frow {{ grid-template-columns: 4.5rem minmax(0, 1fr); }}
     .num {{ padding-right: 0.75rem; }}
   }}
 
@@ -359,26 +346,44 @@ PAGE = f"""<!DOCTYPE html>
 <header class="masthead">
   <div class="wrap">
     <div class="rule-top">
-      <span>2026 in review</span>
+      <span>2026 archive</span>
       <span>kichiemon.dev</span>
     </div>
-    <h1>{esc(NARR['headline']).replace(': ', ': <em>').replace('building the factory, logging the output', 'building the factory, logging the output</em>')}</h1>
-    <div class="ledger">
-      {ledger_html}
+    <h1>{esc(NARR['headline'])}</h1>
+    <p class="dek">{esc(NARR['dek'])}</p>
+    <div class="funnel">{''.join(funnel_rows)}
     </div>
   </div>
 </header>
 
 <main class="wrap">
   <section class="intro" aria-label="Introduction">
-{intro_html}
+    {intro_html}
   </section>
 
-  <section aria-labelledby="h-agents">
-    <h2 id="h-agents">What the agent fleet did</h2>
+  <section aria-labelledby="h-directory">
+    <h2 id="h-directory">The {len(dir_apps)} on apps.kichiemon.dev</h2>
     <div class="table-wrap">
       <table>
-        <caption>Every session logged by the Hermes agent on this machine, by month.</caption>
+        <caption>Directory entries with their App Store status on 2026-12-31. Taglines are the Japanese copy shipped with each app.</caption>
+        <thead>
+          <tr><th scope="col">App</th><th scope="col">What it does</th><th scope="col">Status</th></tr>
+        </thead>
+        <tbody>{dir_rows}
+        </tbody>
+      </table>
+    </div>
+    <p class="note">{len(not_listed)} of the {len(dir_apps)} are not on the App Store yet. {esc(', '.join(a['name'] for a in in_review))} are with Apple. Nothing else from the {n(scaffolded)} scaffolded apps has a public listing.</p>
+  </section>
+
+  <section aria-labelledby="h-machine">
+    <h2 id="h-machine">The machine that made them</h2>
+    <p class="note">Counted from the Hermes session database on one Mac, August to December. Activity, not output: it says how much was attempted.</p>
+    <div class="machine">
+      {machine_html}
+    </div>
+    <div class="table-wrap" style="margin-top:1.5rem">
+      <table>
         <thead>
           <tr>
             <th scope="col">Month</th>
@@ -396,62 +401,41 @@ PAGE = f"""<!DOCTYPE html>
         </tfoot>
       </table>
     </div>
-    <ul class="notes">
-      {month_notes}
-    </ul>
+    <p class="note">Also on disk at year end: {n(stats['cron_jobs']['enabled'])} of {n(stats['cron_jobs']['total'])} cron jobs enabled, {n(stats['skills'])} skill files, {n(stats['repos'])} git repositories.</p>
   </section>
 
   <section aria-labelledby="h-apps">
-    <h2 id="h-apps">146 apps, two months</h2>
+    <h2 id="h-apps">The {n(scaffolded)} names</h2>
     <div class="app-months">
       {''.join(app_months)}
     </div>
   </section>
 
-  <section aria-labelledby="h-directory">
-    <h2 id="h-directory">What is actually on the story shelf</h2>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th scope="col">App</th><th scope="col">What it does</th><th scope="col">Store status</th></tr>
-        </thead>
-        <tbody>{dir_rows}
-        </tbody>
-      </table>
-    </div>
-  </section>
-
   <section aria-labelledby="h-sites">
-    <h2 id="h-sites">Sites and tools kept running</h2>
-    <h3 class="group-head">Sites</h3>
+    <h2 id="h-sites">Sites and tools still running</h2>
+    <h3>Sites</h3>
     <ul class="plain-list">
       {sites}
     </ul>
-    <h3 class="group-head">Tools</h3>
+    <h3>Tools</h3>
     <ul class="plain-list">
       {tools}
     </ul>
   </section>
 
-  <section aria-labelledby="h-themes">
-    <h2 id="h-themes">Four things the year was really about</h2>
-    <div class="themes">
-      {themes}
-    </div>
-  </section>
-
   <footer>
     <div>
-      <h3>How this archive works</h3>
-      <p><code>scripts/collect.py</code> reads the local Hermes session database, the cron registry, the skills directory and the app directory, and writes <code>data/archive.json</code>. <code>scripts/narrate.py</code> sends that JSON to Gemini, which writes the month notes, themes and intro. <code>scripts/build.py</code> renders this page as static HTML.</p>
-      <p>Nothing here is hand-edited prose about numbers. If a number is wrong, the collector is wrong.</p>
+      <h3>How this page was made</h3>
+      <p><code>scripts/collect.py</code> reads <code>~/.hermes/state.db</code>, the cron registry, <code>~/.hermes/skills</code>, the DailyApps folder and apps.kichiemon.dev, and writes <code>data/archive.json</code>. <code>scripts/build.py</code> renders this single static HTML file from it. Gemini drafted the framing, then it was cut down by hand; the figures were never typed by hand.</p>
+      <p>The counts cover August to December because the session database starts in August.</p>
     </div>
     <div>
       <h3>Elsewhere</h3>
-      <p><a href="https://github.com/kichiemon/year-2026">github.com/kichiemon/year-2026</a><br>
-      <a href="https://kichiemon.dev">kichiemon.dev</a><br>
-      <a href="https://apps.kichiemon.dev">apps.kichiemon.dev</a></p>
-      <p>Built December 2026.</p>
+      <ul>
+        <li><a href="https://github.com/kichiemon/year-2026" rel="noopener">github.com/kichiemon/year-2026</a></li>
+        <li><a href="https://kichiemon.dev" rel="noopener">kichiemon.dev</a></li>
+        <li><a href="https://apps.kichiemon.dev" rel="noopener">apps.kichiemon.dev</a></li>
+      </ul>
     </div>
   </footer>
 </main>
@@ -461,6 +445,6 @@ PAGE = f"""<!DOCTYPE html>
 """
 
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
-with open(OUT, "w") as f:
+with open(OUT, "w", encoding="utf-8") as f:
     f.write(PAGE)
-print("wrote", OUT, f"({len(PAGE):,} bytes)")
+print("wrote", OUT, f"({len(PAGE):,} chars) — funnel {scaffolded} / {len(dir_apps)} / {len(in_review)} / {live}")

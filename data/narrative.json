@@ -1,29 +1,9 @@
 {
-  "headline": "2026: building the factory, logging the output",
-  "intro": "In 2026 I stopped treating software as a sequence of one-off builds and spent the year assembling a factory. Between August and December, I logged 5,597 agent sessions, maintained 437 skills, registered 150 cron jobs with 106 enabled, and held 86 repositories alongside five live sites and three internal tools. Individual apps mattered less than the loop that could scaffold, capture, and submit them. This archive records the machinery rather than a highlight reel. Most of the 146 scaffolded iOS apps never reached the directory, and of the 14 listed on apps.kichiemon.dev, 12 are currently not listed on the store while One Take and Caffeinely sit in App Store review. What stayed running were the scheduled pipelines, the command-line tooling, and the logs that recorded what happened on my machine.",
-  "months": {
-    "2026-08": "The log began slowly with 63 agent sessions, 4,396 messages, and 2,073 tool calls across 19,373,658 input tokens.",
-    "2026-09": "Volume more than doubled in September to 134 sessions, 10,628 messages, and 5,332 tool calls, with output tokens reaching 6,228,890.",
-    "2026-10": "October shifted the scale to 1,166 sessions, 51,396 messages, and 25,149 tool calls on 216,832,040 input tokens.",
-    "2026-11": "November peaked in message and tool volume at 216,163 messages and 109,947 tool calls across 2,114 sessions, while the first 32 iOS apps were scaffolded.",
-    "2026-12": "December closed the log with 2,120 sessions, 151,004 messages, and 76,068 tool calls, while scaffolding accelerated to 114 iOS apps."
-  },
-  "themes": [
-    {
-      "body": "Between August and December, Hermes sessions climbed from 63 a month to 2,120, totaling 5,597 sessions, 433,587 messages, and 218,569 tool calls. Token volume reached 1,102,146,622 input tokens and 102,966,226 output tokens over those five months. That activity sat alongside 437 skills and 150 cron jobs, with 106 enabled for scheduled execution.",
-      "title": "The shift to agents"
-    },
-    {
-      "body": "App scaffolding grew from 32 iOS apps in November to 114 in December, totaling 146 apps inside a footprint of 86 repositories. Three internal tools supported that loop: AppFactory to scaffold, build, and submit apps, simshot to capture App Store screenshots from the iOS Simulator via simctl, and asc-cli / ascx to handle listings, IAP, and reviews from the command line. Of the 14 apps listed on apps.kichiemon.dev, 12 are currently not listed on the store and 2, One Take and Caffeinely, are in App Store review.",
-      "title": "The app factory"
-    },
-    {
-      "body": "Alongside mobile builds, I kept five live web properties running with different operational patterns. codesnavi.com is a Japanese savings and points site published by a fully scheduled pipeline, pqc.observer covers post-quantum cryptography news and explainers with its own posting agent, and hawaii-pocket.com pairs travel content and affiliate links with a measured RUM pipeline. dencho-rename provides a browser tool for renaming Japanese e-invoice PDFs for bookkeeping, while apps.kichiemon.dev acts as the directory for the 14 listed iOS apps.",
-      "title": "Five sites, different loops"
-    },
-    {
-      "body": "Tracking the system meant logging counts across sessions, tokens, cron jobs, and apps: 5,597 agent sessions, 218,569 tool calls, 1,102,146,622 input tokens, and 102,966,226 output tokens are broken down by month. The same record shows state in the cron registry, where 106 of 150 jobs are enabled and 44 are not, and in production traffic through the measured RUM pipeline on hawaii-pocket.com. Keeping the numbers separate makes the funnel plain: 146 scaffolded apps, 14 directory entries, and 2 currently in App Store review.",
-      "title": "Measurement as infrastructure"
-    }
+  "headline": "146 apps scaffolded. 0 on sale.",
+  "dek": "Two are with Apple in review. Everything else is a queue, and the queue is what one machine logged in 2026.",
+  "intro": [
+    "I build small iOS apps. For most of 2026 the bottleneck was the building itself: one app could take a weekend. From November that changed. A scaffolding loop turned out a new app roughly every day, and the queue of unfinished ones grew faster than I could screenshot, write copy for and submit.",
+    "So this page starts at the end of the pipeline and works backwards. What is actually listed, what is waiting on Apple, and only then the sessions, tokens and cron jobs that explain why the queue looks the way it does.",
+    "Most of what the machine produced is not for sale, and that is the first thing this page says."
   ]
 }
