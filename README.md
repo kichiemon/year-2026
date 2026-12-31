@@ -18,7 +18,7 @@ A personal archive of 2026, built by scraping my own machine.
 
 - 5,597 agent sessions, 433,587 messages, 218,569 tool calls
 - 1.10B input tokens, 103.0M output tokens
-- 146 iOS apps scaffolded, 14 listed on the app directory
+- 147 iOS apps scaffolded, 14 listed on the app directory, 2 of them live on the App Store (7 live across the developer account, read from the iTunes lookup API)
 - 150 cron jobs registered, 106 enabled
 - 437 skills, 86 repositories
 
