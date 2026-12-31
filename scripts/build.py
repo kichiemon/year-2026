@@ -337,9 +337,6 @@ PAGE = f"""<!DOCTYPE html>
   footer p {{ margin: 0 0 1rem; }}
   footer code {{ font-family: "IBM Plex Mono", monospace; font-size: 0.82rem; color: var(--ink); }}
 
-  .reveal {{ opacity: 0; transform: translateY(14px); transition: opacity 0.5s var(--ease), transform 0.5s var(--ease); }}
-  .reveal.in {{ opacity: 1; transform: none; }}
-
   @media (max-width: 720px) {{
     body {{ font-size: 16px; }}
     .notes li {{ grid-template-columns: 1fr; gap: 0.15rem; }}
@@ -354,7 +351,6 @@ PAGE = f"""<!DOCTYPE html>
 
   @media (prefers-reduced-motion: reduce) {{
     *, *::before, *::after {{ animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }}
-    .reveal {{ opacity: 1; transform: none; }}
   }}
 </style>
 </head>
@@ -460,17 +456,6 @@ PAGE = f"""<!DOCTYPE html>
   </footer>
 </main>
 
-<script>
-  const io = new IntersectionObserver((entries) => {{
-    for (const e of entries) {{
-      if (e.isIntersecting) {{ e.target.classList.add('in'); io.unobserve(e.target); }}
-    }}
-  }}, {{ threshold: 0.08 }});
-  document.querySelectorAll('section, .theme, .app-group').forEach((el) => {{
-    el.classList.add('reveal');
-    io.observe(el);
-  }});
-</script>
 </body>
 </html>
 """
