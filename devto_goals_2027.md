@@ -1,22 +1,24 @@
 ---
 title: "2027: fewer apps, more of them actually listed"
-published: false
-tags: devchallenge, newyearchallenge
+published: true
+tags: devchallenge, newyearchallenge, career
 ---
 
 *This is a submission for the [DEV New Year Challenge: Write About Your Goals for 2027](https://dev.to/challenges/new-year-2026-12-30)*
 
 ## What 2026 actually produced
 
-I scaffolded 146 iOS apps in two months. Fourteen of them made it to my app directory. Twelve are still not on the store. Two are sitting in App Store review.
+I scaffolded 147 iOS apps in two months. Fourteen of them made it to my app directory. Eleven are still not on the store, one is with Apple in review, and two are actually live.
+
+The full ledger is at [year-2026.pages.dev](https://year-2026.pages.dev) if you want to see where the queue went.
 
 That is the whole lesson of 2026 in three sentences. The factory worked — I could generate, build, screenshot and submit an app without touching Xcode by hand — but output speed was never the bottleneck. The bottleneck is everything that happens after the last `git commit`: store listings, screenshots that pass review, privacy pages, a reason for a stranger to install it, and the patience to run the loop long enough for one app to get downloads.
 
-I also ran an agent fleet all year (5,597 sessions, 218,569 tool calls, 106 live cron jobs), and it produced the same asymmetry in a different form: a lot of motion, a modest number of things that a person outside my machine actually used.
+I also ran an agent fleet all year (5,612 sessions, 219,263 tool calls, 106 live cron jobs), and it produced the same asymmetry in a different form: a lot of motion, a modest number of things that a person outside my machine actually used.
 
 So my 2027 goals are mostly about narrowing.
 
-## 1. Ship 12 apps that are genuinely listed, not 146 scaffolds
+## 1. Ship 12 apps that are genuinely listed, not 147 scaffolds
 
 One app a month, finished. "Finished" means: listed on the App Store, screenshots through review, store listing copy written for a person searching for the problem, and at least one release after launch.
 
@@ -50,7 +52,7 @@ I want at least three of those tools to work for someone who is not me: a README
 
 My technical posts in 2026 were all "here is a thing I built". The more useful posts were the ones where something broke: a contrast ratio that failed AA, a SQL timestamp column that returned zero rows, an animation that hid the content it was supposed to reveal.
 
-In 2027 I want to write about what did not work — including the 132 scaffolded apps that never shipped — at least once for every post about something that did. That is the part of a build log that other people can actually use.
+In 2027 I want to write about what did not work — including the 145 scaffolded apps that never shipped — at least once for every post about something that did. That is the part of a build log that other people can actually use.
 
 ## What I am not changing
 
