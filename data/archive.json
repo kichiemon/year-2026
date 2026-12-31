@@ -1,0 +1,331 @@
+{
+  "year": 2026,
+  "generated_at": "2026-12-31T10:20:33",
+  "stats": {
+    "agent_sessions": 5597,
+    "agent_messages": 433587,
+    "tool_calls": 218569,
+    "input_tokens": 1102146622,
+    "output_tokens": 102966226,
+    "cron_jobs": {
+      "total": 150,
+      "enabled": 106
+    },
+    "skills": 437,
+    "apps_scaffolded": 146,
+    "repos": 86
+  },
+  "months": [
+    {
+      "month": "2026-08",
+      "sessions": 63,
+      "messages": 4396,
+      "tool_calls": 2073,
+      "input_tokens": 19373658,
+      "output_tokens": 1916148
+    },
+    {
+      "month": "2026-09",
+      "sessions": 134,
+      "messages": 10628,
+      "tool_calls": 5332,
+      "input_tokens": 38108550,
+      "output_tokens": 6228890
+    },
+    {
+      "month": "2026-10",
+      "sessions": 1166,
+      "messages": 51396,
+      "tool_calls": 25149,
+      "input_tokens": 216832040,
+      "output_tokens": 13368112
+    },
+    {
+      "month": "2026-11",
+      "sessions": 2114,
+      "messages": 216163,
+      "tool_calls": 109947,
+      "input_tokens": 458644115,
+      "output_tokens": 51304821
+    },
+    {
+      "month": "2026-12",
+      "sessions": 2120,
+      "messages": 151004,
+      "tool_calls": 76068,
+      "input_tokens": 369188259,
+      "output_tokens": 30148255
+    }
+  ],
+  "daily_apps": [
+    {
+      "month": "2026-11",
+      "apps": [
+        "Binder",
+        "Blink",
+        "Cafely",
+        "Contrastly",
+        "Duet",
+        "Fasten",
+        "Flipside",
+        "GiftVault",
+        "Giftly",
+        "HomeKeep",
+        "Kasure",
+        "Kindly",
+        "Levain",
+        "LifeLeft",
+        "Marume",
+        "MemoVault",
+        "MoodPalette",
+        "Nib",
+        "Noisy",
+        "Packwise",
+        "Perch",
+        "PlantPal",
+        "Posturly",
+        "Pour",
+        "ReadFlow",
+        "ShutterDrop",
+        "SkyMood",
+        "StretchFlow",
+        "Strolly",
+        "WearLog",
+        "Wick",
+        "_template"
+      ]
+    },
+    {
+      "month": "2026-12",
+      "apps": [
+        "Aer",
+        "Agari",
+        "Ago",
+        "Airy",
+        "Anchor",
+        "Aurora",
+        "Beatly",
+        "BookNest",
+        "BreathBox",
+        "BrewRatio",
+        "Caffeinely",
+        "Cardly",
+        "ColorWalk",
+        "CragLog",
+        "Cuply",
+        "Dawnly",
+        "DayLens",
+        "DayShot",
+        "Decibely",
+        "Driftly",
+        "Dusk",
+        "Duskly",
+        "Factly",
+        "FastLog",
+        "Fasty",
+        "FocusPulse",
+        "Freshly",
+        "Gaze",
+        "GlowHour",
+        "GratitudeJar",
+        "Greenly",
+        "Gridly",
+        "Held",
+        "Hone",
+        "Hush",
+        "Hydro",
+        "KakeiboSnap",
+        "Kasaly",
+        "KoeMemo",
+        "LastLog",
+        "Lastly",
+        "LifeFlow",
+        "Lune",
+        "Moodly",
+        "Murmur",
+        "Nines",
+        "Ofuda",
+        "Orderly",
+        "Pacely",
+        "PageMark",
+        "Parkly",
+        "Patch",
+        "Pawly",
+        "Pebble",
+        "PillPal",
+        "Polleny",
+        "Pressly",
+        "Promptly",
+        "Pulsy",
+        "Rainly",
+        "ReceiptBox",
+        "RecipeVault",
+        "Reflexly",
+        "Rentime",
+        "Respire",
+        "Restly",
+        "Rollie",
+        "Rouse",
+        "Routely",
+        "Ruckly",
+        "Scently",
+        "ShelfLife",
+        "Shirabe",
+        "ShoeDay",
+        "Sighly",
+        "Siply",
+        "Skyly",
+        "Slumber",
+        "Soakly",
+        "SoleShot",
+        "Soothe",
+        "Spool",
+        "Steeply",
+        "Stowed",
+        "Stowly",
+        "Streakly",
+        "Stridely",
+        "SubTrack",
+        "SudokuFlow",
+        "SunPath",
+        "SymptomLog",
+        "Tally",
+        "Tankly",
+        "Taply",
+        "Thrice",
+        "Throb",
+        "Tidely",
+        "Til",
+        "TileShift",
+        "Tintly",
+        "TinyJoy",
+        "Tsundo",
+        "Tunely",
+        "UVly",
+        "UnitFlow",
+        "Verso",
+        "Vocably",
+        "Wakely",
+        "Wanderly",
+        "Washly",
+        "Wiggle",
+        "WinLog",
+        "Wordly",
+        "ZenTimer"
+      ]
+    }
+  ],
+  "app_directory": [
+    {
+      "name": "Rentime",
+      "tagline": "賃貸の更新日を、逆算する。",
+      "status": "現在ストア未掲載"
+    },
+    {
+      "name": "Agari",
+      "tagline": "麻雀の点数計算と符。",
+      "status": "現在ストア未掲載"
+    },
+    {
+      "name": "Tsundo",
+      "tagline": "積んだ本と、待たせた日数を数える。",
+      "status": "現在ストア未掲載"
+    },
+    {
+      "name": "Shirabe",
+      "tagline": "三味線の調弦だけ、30秒で。",
+      "status": "現在ストア未掲載"
+    },
+    {
+      "name": "One Take",
+      "tagline": "台本を貼って、タップして、ワンテイクで撮る。",
+      "status": "App Store 審査中"
+    },
+    {
+      "name": "Caffeinely",
+      "tagline": "22時に飲んだコーヒーが、何時に抜けるか。",
+      "status": "App Store 審査中"
+    },
+    {
+      "name": "Nines",
+      "tagline": "紙のスコアカードを、そのまま。",
+      "status": "現在ストア未掲載"
+    },
+    {
+      "name": "SudokuFlow",
+      "tagline": "1問だけ、静かに解く。",
+      "status": "現在ストア未掲載"
+    },
+    {
+      "name": "TileShift",
+      "tagline": "余計なものを削ったスライドパズル。",
+      "status": "現在ストア未掲載"
+    },
+    {
+      "name": "Verso",
+      "tagline": "名刺の裏に、ひとこと。",
+      "status": "現在ストア未掲載"
+    },
+    {
+      "name": "Driftly",
+      "tagline": "機械式時計の日差を、数字で。",
+      "status": "現在ストア未掲載"
+    },
+    {
+      "name": "OFUDA",
+      "tagline": "札を合わせ、夜を祓え。",
+      "status": "現在ストア未掲載"
+    },
+    {
+      "name": "Wiggle",
+      "tagline": "抜けた乳歯を、10秒で。",
+      "status": "現在ストア未掲載"
+    },
+    {
+      "name": "Hone",
+      "tagline": "この包丁、何度で研ぐ？",
+      "status": "現在ストア未掲載"
+    }
+  ],
+  "sites": [
+    {
+      "name": "codesnavi.com",
+      "what": "A Japanese savings and points site, published by a fully scheduled pipeline.",
+      "url": "https://codesnavi.com"
+    },
+    {
+      "name": "hawaii-pocket.com",
+      "what": "A Hawaii travel site with affiliate links and a measured RUM pipeline.",
+      "url": "https://hawaii-pocket.com"
+    },
+    {
+      "name": "pqc.observer",
+      "what": "Post-quantum cryptography news and explainers, with its own posting agent.",
+      "url": "https://pqc.observer"
+    },
+    {
+      "name": "dencho-rename",
+      "what": "A browser tool that renames Japanese e-invoice PDFs for bookkeeping.",
+      "url": "https://dencho-rename.pages.dev"
+    },
+    {
+      "name": "apps.kichiemon.dev",
+      "what": "The directory for every iOS app I ship.",
+      "url": "https://apps.kichiemon.dev"
+    }
+  ],
+  "tools": [
+    {
+      "name": "simshot",
+      "what": "Capture App Store screenshots straight from the iOS Simulator via simctl."
+    },
+    {
+      "name": "asc-cli / ascx",
+      "what": "Command line access to App Store Connect for listings, IAP and reviews."
+    },
+    {
+      "name": "AppFactory",
+      "what": "A template and skill kit that scaffolds, builds and submits iOS apps in a loop."
+    }
+  ]
+}

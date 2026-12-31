@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026: building the factory, logging the output — 2026 archive</title>
+<meta name="description" content="A personal 2026 archive: 5,597 agent sessions, 146 scaffolded iOS apps, five live sites, and the numbers behind all of it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,600;1,6..72,300&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F5EFE2;
+    --paper-deep: #EFE7D6;
+    --ink: #1B1815;
+    --ink-soft: #4A423A;
+    --mute: #6A6053;
+    --rule: #D6CBB6;
+    --accent: #B4361D;
+    --accent-bright: #D8482A;
+    --ease: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background:
+      radial-gradient(ellipse 90% 60% at 15% -10%, rgba(180, 54, 29, 0.06), transparent 60%),
+      radial-gradient(ellipse 70% 50% at 95% 10%, rgba(90, 70, 40, 0.05), transparent 60%),
+      var(--paper);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:hover { color: var(--accent-bright); }
+
+  /* ---------- masthead ---------- */
+  .masthead { padding: 3.5rem 0 1.5rem; }
+  .masthead .rule-top {
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 2px solid var(--ink); padding-bottom: 0.5rem;
+    font-family: "IBM Plex Mono", monospace; font-size: 0.75rem;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft);
+  }
+  h1 {
+    font-family: "Newsreader", Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(2.6rem, 8vw, 5.6rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    margin: 1.5rem 0 0;
+    text-wrap: balance;
+  }
+  h1 em { font-style: italic; font-weight: 300; color: var(--accent); }
+
+  /* ---------- ledger strip ---------- */
+  .ledger {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    margin: 2.5rem 0 0;
+  }
+  .ledger-item {
+    padding: 1.1rem 0.9rem;
+    border-right: 1px solid var(--rule);
+    display: flex; flex-direction: column; gap: 0.25rem;
+  }
+  .ledger-item:nth-child(5n) { border-right: 0; }
+  .ledger-item:nth-child(-n+5) { border-bottom: 1px solid var(--rule); }
+  .ledger-value {
+    font-family: "Newsreader", serif; font-weight: 600;
+    font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1; letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .ledger-label {
+    font-family: "IBM Plex Mono", monospace; font-size: 0.68rem;
+    letter-spacing: 0.05em; text-transform: uppercase; color: var(--mute);
+  }
+
+  /* ---------- sections ---------- */
+  section { padding: 3.5rem 0 0; }
+  .intro { padding-top: 2.25rem; }
+  h2 {
+    font-family: "Newsreader", serif; font-weight: 600;
+    font-size: clamp(1.7rem, 3.4vw, 2.5rem); letter-spacing: -0.025em;
+    margin: 0 0 1.5rem; line-height: 1.1;
+  }
+  .intro p {
+    font-family: "Newsreader", serif; font-weight: 300;
+    font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.55;
+    max-width: 44rem; color: var(--ink);
+  }
+  .intro p:first-of-type::first-letter {
+    float: left; font-size: 3.6rem; line-height: 0.8; padding: 0.12em 0.12em 0 0;
+    font-weight: 600; color: var(--accent);
+  }
+
+  /* ---------- table ---------- */
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%; border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  caption { text-align: left; color: var(--mute); font-size: 0.85rem; padding-bottom: 0.75rem; }
+  th, td { text-align: left; padding: 0.75rem 0.75rem 0.75rem 0; border-bottom: 1px solid var(--rule); }
+  thead th {
+    font-family: "IBM Plex Mono", monospace; font-weight: 500;
+    font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mute);
+    border-bottom: 1px solid var(--ink);
+  }
+  tbody th { font-weight: 500; white-space: nowrap; }
+  .num { font-family: "IBM Plex Mono", monospace; font-size: 0.9rem; white-space: nowrap; text-align: right; padding-right: 1.5rem; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  tfoot th, tfoot td { border-bottom: 0; border-top: 2px solid var(--ink); font-weight: 600; }
+  .bar-cell { width: 22%; min-width: 90px; }
+  .bar {
+    display: block; height: 0.55rem; width: var(--w);
+    background: linear-gradient(90deg, var(--accent-bright), var(--accent));
+    transform-origin: left; animation: grow 0.9s var(--ease) both;
+  }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  /* ---------- month notes ---------- */
+  .notes { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; gap: 1.2rem; }
+  .notes li { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; align-items: baseline; }
+  .note-month {
+    font-family: "IBM Plex Mono", monospace; font-size: 0.78rem;
+    letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent);
+  }
+  .note-text { font-family: "Newsreader", serif; font-weight: 300; font-size: 1.08rem; }
+
+  /* ---------- apps wall ---------- */
+  .app-group { border-top: 1px solid var(--rule); padding: 1.4rem 0; }
+  .app-count {
+    font-family: "IBM Plex Mono", monospace; font-size: 0.72rem;
+    letter-spacing: 0.05em; text-transform: uppercase; color: var(--mute);
+    margin: 0 0 0.7rem;
+  }
+  .app-count strong { color: var(--accent); font-weight: 600; }
+  .app-list { margin: 0; line-height: 1.9; }
+  .app-name {
+    font-family: "IBM Plex Mono", monospace; font-size: 0.82rem;
+    display: inline-block; margin-right: 0.55rem; color: var(--ink-soft);
+  }
+  .app-name::after { content: "·"; margin-left: 0.55rem; color: var(--rule); }
+
+  /* ---------- directory ---------- */
+  .status { font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; color: var(--mute); white-space: nowrap; }
+
+  /* ---------- lists ---------- */
+  .plain-list { list-style: none; margin: 0; padding: 0; }
+  .plain-list li {
+    padding: 1rem 0; border-bottom: 1px solid var(--rule);
+    display: grid; grid-template-columns: minmax(9rem, 13rem) 1fr; gap: 1.25rem;
+    align-items: baseline;
+  }
+  .plain-list li:first-child { border-top: 1px solid var(--rule); }
+  .group-head {
+    font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 0.72rem;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute);
+    margin: 2rem 0 0.6rem;
+  }
+  .plain-list a, .plain-list strong { font-weight: 600; text-decoration: none; }
+  .plain-list a:hover { text-decoration: underline; }
+  .plain-list span { color: var(--ink-soft); font-size: 0.96rem; }
+
+  /* ---------- themes ---------- */
+  .themes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 3.5rem; margin-top: 0.5rem; }
+  .theme { border-top: 2px solid var(--ink); padding-top: 0.9rem; }
+  .theme h3 {
+    font-family: "Newsreader", serif; font-weight: 600;
+    font-size: 1.35rem; letter-spacing: -0.015em; margin: 0 0 0.6rem;
+  }
+  .theme p { margin: 0; color: var(--ink-soft); font-size: 0.97rem; }
+
+  /* ---------- colophon ---------- */
+  footer {
+    margin-top: 5rem; padding: 2rem 0 3.5rem; border-top: 2px solid var(--ink);
+    display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem;
+    font-size: 0.9rem; color: var(--ink-soft);
+  }
+  footer h3 {
+    font-family: "IBM Plex Mono", monospace; font-size: 0.7rem; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute);
+    margin: 0 0 0.5rem;
+  }
+  footer p { margin: 0 0 1rem; }
+  footer code { font-family: "IBM Plex Mono", monospace; font-size: 0.82rem; color: var(--ink); }
+
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.5s var(--ease), transform 0.5s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 720px) {
+    body { font-size: 16px; }
+    .notes li { grid-template-columns: 1fr; gap: 0.15rem; }
+    .plain-list li { grid-template-columns: 1fr; gap: 0.25rem; }
+    footer { grid-template-columns: 1fr; }
+    .themes { grid-template-columns: 1fr; }
+    .ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ledger-item { padding: 0.9rem 0.7rem; border-right: 0; border-bottom: 1px solid var(--rule); }
+    .ledger-item:nth-child(5n) { border-right: 0; }
+    .num { padding-right: 0.75rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="rule-top">
+      <span>2026 in review</span>
+      <span>kichiemon.dev</span>
+    </div>
+    <h1>2026: <em>building the factory, logging the output</em></h1>
+    <div class="ledger">
+      <div class="ledger-item"><span class="ledger-value">5,597</span><span class="ledger-label">agent sessions</span></div><div class="ledger-item"><span class="ledger-value">433,587</span><span class="ledger-label">messages</span></div><div class="ledger-item"><span class="ledger-value">218,569</span><span class="ledger-label">tool calls</span></div><div class="ledger-item"><span class="ledger-value">1.10B</span><span class="ledger-label">input tokens</span></div><div class="ledger-item"><span class="ledger-value">103.0M</span><span class="ledger-label">output tokens</span></div><div class="ledger-item"><span class="ledger-value">146</span><span class="ledger-label">iOS apps scaffolded</span></div><div class="ledger-item"><span class="ledger-value">14</span><span class="ledger-label">apps on the directory</span></div><div class="ledger-item"><span class="ledger-value">106/150</span><span class="ledger-label">cron jobs live</span></div><div class="ledger-item"><span class="ledger-value">437</span><span class="ledger-label">skills</span></div><div class="ledger-item"><span class="ledger-value">86</span><span class="ledger-label">repositories</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro" aria-label="Introduction">
+<p>In 2026 I stopped treating software as a sequence of one-off builds and spent the year assembling a factory. Between August and December, I logged 5,597 agent sessions, maintained 437 skills, registered 150 cron jobs with 106 enabled, and held 86 repositories alongside five live sites and three internal tools. Individual apps mattered less than the loop that could scaffold, capture, and submit them. This archive records the machinery rather than a highlight reel. Most of the 146 scaffolded iOS apps never reached the directory, and of the 14 listed on apps.kichiemon.dev, 12 are currently not listed on the store while One Take and Caffeinely sit in App Store review. What stayed running were the scheduled pipelines, the command-line tooling, and the logs that recorded what happened on my machine.</p>
+  </section>
+
+  <section aria-labelledby="h-agents">
+    <h2 id="h-agents">What the agent fleet did</h2>
+    <div class="table-wrap">
+      <table>
+        <caption>Every session logged by the Hermes agent on this machine, by month.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Month</th>
+            <th scope="col">Sessions</th>
+            <th scope="col">Messages</th>
+            <th scope="col">Tool calls</th>
+            <th scope="col">Input tokens</th>
+            <th scope="col">Output tokens</th>
+            <th scope="col"><span class="sr-only">Share of peak monthly tool calls</span></th>
+          </tr>
+        </thead>
+        <tbody>
+      <tr>
+        <th scope="row">August 2026</th>
+        <td class="num">63</td>
+        <td class="num">4,396</td>
+        <td class="num">2,073</td>
+        <td class="num">19.4M</td>
+        <td class="num">1.9M</td>
+        <td class="bar-cell"><span class="bar" style="--w:2%"></span></td>
+      </tr>
+      <tr>
+        <th scope="row">September 2026</th>
+        <td class="num">134</td>
+        <td class="num">10,628</td>
+        <td class="num">5,332</td>
+        <td class="num">38.1M</td>
+        <td class="num">6.2M</td>
+        <td class="bar-cell"><span class="bar" style="--w:5%"></span></td>
+      </tr>
+      <tr>
+        <th scope="row">October 2026</th>
+        <td class="num">1,166</td>
+        <td class="num">51,396</td>
+        <td class="num">25,149</td>
+        <td class="num">216.8M</td>
+        <td class="num">13.4M</td>
+        <td class="bar-cell"><span class="bar" style="--w:23%"></span></td>
+      </tr>
+      <tr>
+        <th scope="row">November 2026</th>
+        <td class="num">2,114</td>
+        <td class="num">216,163</td>
+        <td class="num">109,947</td>
+        <td class="num">458.6M</td>
+        <td class="num">51.3M</td>
+        <td class="bar-cell"><span class="bar" style="--w:100%"></span></td>
+      </tr>
+      <tr>
+        <th scope="row">December 2026</th>
+        <td class="num">2,120</td>
+        <td class="num">151,004</td>
+        <td class="num">76,068</td>
+        <td class="num">369.2M</td>
+        <td class="num">30.1M</td>
+        <td class="bar-cell"><span class="bar" style="--w:69%"></span></td>
+      </tr>
+        </tbody>
+        <tfoot>
+        <tr>
+          <th scope="row">Total</th>
+          <td class="num">5,597</td>
+          <td class="num">433,587</td>
+          <td class="num">218,569</td>
+          <td class="num">1.10B</td>
+          <td class="num">103.0M</td>
+          <td class="bar-cell"></td>
+        </tr>
+        </tfoot>
+      </table>
+    </div>
+    <ul class="notes">
+      
+      <li>
+        <span class="note-month">August 2026</span>
+        <span class="note-text">The log began slowly with 63 agent sessions, 4,396 messages, and 2,073 tool calls across 19,373,658 input tokens.</span>
+      </li>
+      <li>
+        <span class="note-month">September 2026</span>
+        <span class="note-text">Volume more than doubled in September to 134 sessions, 10,628 messages, and 5,332 tool calls, with output tokens reaching 6,228,890.</span>
+      </li>
+      <li>
+        <span class="note-month">October 2026</span>
+        <span class="note-text">October shifted the scale to 1,166 sessions, 51,396 messages, and 25,149 tool calls on 216,832,040 input tokens.</span>
+      </li>
+      <li>
+        <span class="note-month">November 2026</span>
+        <span class="note-text">November peaked in message and tool volume at 216,163 messages and 109,947 tool calls across 2,114 sessions, while the first 32 iOS apps were scaffolded.</span>
+      </li>
+      <li>
+        <span class="note-month">December 2026</span>
+        <span class="note-text">December closed the log with 2,120 sessions, 151,004 messages, and 76,068 tool calls, while scaffolding accelerated to 114 iOS apps.</span>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-apps">
+    <h2 id="h-apps">146 apps, two months</h2>
+    <div class="app-months">
+      
+      <div class="app-group">
+        <p class="app-count"><strong>32</strong> November 2026</p>
+        <p class="app-list"><span class="app-name">Binder</span> <span class="app-name">Blink</span> <span class="app-name">Cafely</span> <span class="app-name">Contrastly</span> <span class="app-name">Duet</span> <span class="app-name">Fasten</span> <span class="app-name">Flipside</span> <span class="app-name">GiftVault</span> <span class="app-name">Giftly</span> <span class="app-name">HomeKeep</span> <span class="app-name">Kasure</span> <span class="app-name">Kindly</span> <span class="app-name">Levain</span> <span class="app-name">LifeLeft</span> <span class="app-name">Marume</span> <span class="app-name">MemoVault</span> <span class="app-name">MoodPalette</span> <span class="app-name">Nib</span> <span class="app-name">Noisy</span> <span class="app-name">Packwise</span> <span class="app-name">Perch</span> <span class="app-name">PlantPal</span> <span class="app-name">Posturly</span> <span class="app-name">Pour</span> <span class="app-name">ReadFlow</span> <span class="app-name">ShutterDrop</span> <span class="app-name">SkyMood</span> <span class="app-name">StretchFlow</span> <span class="app-name">Strolly</span> <span class="app-name">WearLog</span> <span class="app-name">Wick</span> <span class="app-name">_template</span></p>
+      </div>
+      <div class="app-group">
+        <p class="app-count"><strong>114</strong> December 2026</p>
+        <p class="app-list"><span class="app-name">Aer</span> <span class="app-name">Agari</span> <span class="app-name">Ago</span> <span class="app-name">Airy</span> <span class="app-name">Anchor</span> <span class="app-name">Aurora</span> <span class="app-name">Beatly</span> <span class="app-name">BookNest</span> <span class="app-name">BreathBox</span> <span class="app-name">BrewRatio</span> <span class="app-name">Caffeinely</span> <span class="app-name">Cardly</span> <span class="app-name">ColorWalk</span> <span class="app-name">CragLog</span> <span class="app-name">Cuply</span> <span class="app-name">Dawnly</span> <span class="app-name">DayLens</span> <span class="app-name">DayShot</span> <span class="app-name">Decibely</span> <span class="app-name">Driftly</span> <span class="app-name">Dusk</span> <span class="app-name">Duskly</span> <span class="app-name">Factly</span> <span class="app-name">FastLog</span> <span class="app-name">Fasty</span> <span class="app-name">FocusPulse</span> <span class="app-name">Freshly</span> <span class="app-name">Gaze</span> <span class="app-name">GlowHour</span> <span class="app-name">GratitudeJar</span> <span class="app-name">Greenly</span> <span class="app-name">Gridly</span> <span class="app-name">Held</span> <span class="app-name">Hone</span> <span class="app-name">Hush</span> <span class="app-name">Hydro</span> <span class="app-name">KakeiboSnap</span> <span class="app-name">Kasaly</span> <span class="app-name">KoeMemo</span> <span class="app-name">LastLog</span> <span class="app-name">Lastly</span> <span class="app-name">LifeFlow</span> <span class="app-name">Lune</span> <span class="app-name">Moodly</span> <span class="app-name">Murmur</span> <span class="app-name">Nines</span> <span class="app-name">Ofuda</span> <span class="app-name">Orderly</span> <span class="app-name">Pacely</span> <span class="app-name">PageMark</span> <span class="app-name">Parkly</span> <span class="app-name">Patch</span> <span class="app-name">Pawly</span> <span class="app-name">Pebble</span> <span class="app-name">PillPal</span> <span class="app-name">Polleny</span> <span class="app-name">Pressly</span> <span class="app-name">Promptly</span> <span class="app-name">Pulsy</span> <span class="app-name">Rainly</span> <span class="app-name">ReceiptBox</span> <span class="app-name">RecipeVault</span> <span class="app-name">Reflexly</span> <span class="app-name">Rentime</span> <span class="app-name">Respire</span> <span class="app-name">Restly</span> <span class="app-name">Rollie</span> <span class="app-name">Rouse</span> <span class="app-name">Routely</span> <span class="app-name">Ruckly</span> <span class="app-name">Scently</span> <span class="app-name">ShelfLife</span> <span class="app-name">Shirabe</span> <span class="app-name">ShoeDay</span> <span class="app-name">Sighly</span> <span class="app-name">Siply</span> <span class="app-name">Skyly</span> <span class="app-name">Slumber</span> <span class="app-name">Soakly</span> <span class="app-name">SoleShot</span> <span class="app-name">Soothe</span> <span class="app-name">Spool</span> <span class="app-name">Steeply</span> <span class="app-name">Stowed</span> <span class="app-name">Stowly</span> <span class="app-name">Streakly</span> <span class="app-name">Stridely</span> <span class="app-name">SubTrack</span> <span class="app-name">SudokuFlow</span> <span class="app-name">SunPath</span> <span class="app-name">SymptomLog</span> <span class="app-name">Tally</span> <span class="app-name">Tankly</span> <span class="app-name">Taply</span> <span class="app-name">Thrice</span> <span class="app-name">Throb</span> <span class="app-name">Tidely</span> <span class="app-name">Til</span> <span class="app-name">TileShift</span> <span class="app-name">Tintly</span> <span class="app-name">TinyJoy</span> <span class="app-name">Tsundo</span> <span class="app-name">Tunely</span> <span class="app-name">UVly</span> <span class="app-name">UnitFlow</span> <span class="app-name">Verso</span> <span class="app-name">Vocably</span> <span class="app-name">Wakely</span> <span class="app-name">Wanderly</span> <span class="app-name">Washly</span> <span class="app-name">Wiggle</span> <span class="app-name">WinLog</span> <span class="app-name">Wordly</span> <span class="app-name">ZenTimer</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-directory">
+    <h2 id="h-directory">What is actually on the story shelf</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">App</th><th scope="col">What it does</th><th scope="col">Store status</th></tr>
+        </thead>
+        <tbody>
+      <tr>
+        <th scope="row">Rentime</th>
+        <td>賃貸の更新日を、逆算する。</td>
+        <td class="status">未掲載</td>
+      </tr>
+      <tr>
+        <th scope="row">Agari</th>
+        <td>麻雀の点数計算と符。</td>
+        <td class="status">未掲載</td>
+      </tr>
+      <tr>
+        <th scope="row">Tsundo</th>
+        <td>積んだ本と、待たせた日数を数える。</td>
+        <td class="status">未掲載</td>
+      </tr>
+      <tr>
+        <th scope="row">Shirabe</th>
+        <td>三味線の調弦だけ、30秒で。</td>
+        <td class="status">未掲載</td>
+      </tr>
+      <tr>
+        <th scope="row">One Take</th>
+        <td>台本を貼って、タップして、ワンテイクで撮る。</td>
+        <td class="status">App Store 審査中</td>
+      </tr>
+      <tr>
+        <th scope="row">Caffeinely</th>
+        <td>22時に飲んだコーヒーが、何時に抜けるか。</td>
+        <td class="status">App Store 審査中</td>
+      </tr>
+      <tr>
+        <th scope="row">Nines</th>
+        <td>紙のスコアカードを、そのまま。</td>
+        <td class="status">未掲載</td>
+      </tr>
+      <tr>
+        <th scope="row">SudokuFlow</th>
+        <td>1問だけ、静かに解く。</td>
+        <td class="status">未掲載</td>
+      </tr>
+      <tr>
+        <th scope="row">TileShift</th>
+        <td>余計なものを削ったスライドパズル。</td>
+        <td class="status">未掲載</td>
+      </tr>
+      <tr>
+        <th scope="row">Verso</th>
+        <td>名刺の裏に、ひとこと。</td>
+        <td class="status">未掲載</td>
+      </tr>
+      <tr>
+        <th scope="row">Driftly</th>
+        <td>機械式時計の日差を、数字で。</td>
+        <td class="status">未掲載</td>
+      </tr>
+      <tr>
+        <th scope="row">OFUDA</th>
+        <td>札を合わせ、夜を祓え。</td>
+        <td class="status">未掲載</td>
+      </tr>
+      <tr>
+        <th scope="row">Wiggle</th>
+        <td>抜けた乳歯を、10秒で。</td>
+        <td class="status">未掲載</td>
+      </tr>
+      <tr>
+        <th scope="row">Hone</th>
+        <td>この包丁、何度で研ぐ？</td>
+        <td class="status">未掲載</td>
+      </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-sites">
+    <h2 id="h-sites">Sites and tools kept running</h2>
+    <h3 class="group-head">Sites</h3>
+    <ul class="plain-list">
+      
+      <li>
+        <a href="https://codesnavi.com" rel="noopener">codesnavi.com</a>
+        <span>A Japanese savings and points site, published by a fully scheduled pipeline.</span>
+      </li>
+      <li>
+        <a href="https://hawaii-pocket.com" rel="noopener">hawaii-pocket.com</a>
+        <span>A Hawaii travel site with affiliate links and a measured RUM pipeline.</span>
+      </li>
+      <li>
+        <a href="https://pqc.observer" rel="noopener">pqc.observer</a>
+        <span>Post-quantum cryptography news and explainers, with its own posting agent.</span>
+      </li>
+      <li>
+        <a href="https://dencho-rename.pages.dev" rel="noopener">dencho-rename</a>
+        <span>A browser tool that renames Japanese e-invoice PDFs for bookkeeping.</span>
+      </li>
+      <li>
+        <a href="https://apps.kichiemon.dev" rel="noopener">apps.kichiemon.dev</a>
+        <span>The directory for every iOS app I ship.</span>
+      </li>
+    </ul>
+    <h3 class="group-head">Tools</h3>
+    <ul class="plain-list">
+      
+      <li>
+        <strong>simshot</strong>
+        <span>Capture App Store screenshots straight from the iOS Simulator via simctl.</span>
+      </li>
+      <li>
+        <strong>asc-cli / ascx</strong>
+        <span>Command line access to App Store Connect for listings, IAP and reviews.</span>
+      </li>
+      <li>
+        <strong>AppFactory</strong>
+        <span>A template and skill kit that scaffolds, builds and submits iOS apps in a loop.</span>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-themes">
+    <h2 id="h-themes">Four things the year was really about</h2>
+    <div class="themes">
+      
+      <article class="theme">
+        <h3>The shift to agents</h3>
+        <p>Between August and December, Hermes sessions climbed from 63 a month to 2,120, totaling 5,597 sessions, 433,587 messages, and 218,569 tool calls. Token volume reached 1,102,146,622 input tokens and 102,966,226 output tokens over those five months. That activity sat alongside 437 skills and 150 cron jobs, with 106 enabled for scheduled execution.</p>
+      </article>
+      <article class="theme">
+        <h3>The app factory</h3>
+        <p>App scaffolding grew from 32 iOS apps in November to 114 in December, totaling 146 apps inside a footprint of 86 repositories. Three internal tools supported that loop: AppFactory to scaffold, build, and submit apps, simshot to capture App Store screenshots from the iOS Simulator via simctl, and asc-cli / ascx to handle listings, IAP, and reviews from the command line. Of the 14 apps listed on apps.kichiemon.dev, 12 are currently not listed on the store and 2, One Take and Caffeinely, are in App Store review.</p>
+      </article>
+      <article class="theme">
+        <h3>Five sites, different loops</h3>
+        <p>Alongside mobile builds, I kept five live web properties running with different operational patterns. codesnavi.com is a Japanese savings and points site published by a fully scheduled pipeline, pqc.observer covers post-quantum cryptography news and explainers with its own posting agent, and hawaii-pocket.com pairs travel content and affiliate links with a measured RUM pipeline. dencho-rename provides a browser tool for renaming Japanese e-invoice PDFs for bookkeeping, while apps.kichiemon.dev acts as the directory for the 14 listed iOS apps.</p>
+      </article>
+      <article class="theme">
+        <h3>Measurement as infrastructure</h3>
+        <p>Tracking the system meant logging counts across sessions, tokens, cron jobs, and apps: 5,597 agent sessions, 218,569 tool calls, 1,102,146,622 input tokens, and 102,966,226 output tokens are broken down by month. The same record shows state in the cron registry, where 106 of 150 jobs are enabled and 44 are not, and in production traffic through the measured RUM pipeline on hawaii-pocket.com. Keeping the numbers separate makes the funnel plain: 146 scaffolded apps, 14 directory entries, and 2 currently in App Store review.</p>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <h3>How this archive works</h3>
+      <p><code>scripts/collect.py</code> reads the local Hermes session database, the cron registry, the skills directory and the app directory, and writes <code>data/archive.json</code>. <code>scripts/narrate.py</code> sends that JSON to Gemini, which writes the month notes, themes and intro. <code>scripts/build.py</code> renders this page as static HTML.</p>
+      <p>Nothing here is hand-edited prose about numbers. If a number is wrong, the collector is wrong.</p>
+    </div>
+    <div>
+      <h3>Elsewhere</h3>
+      <p><a href="https://github.com/kichiemon/year-2026">github.com/kichiemon/year-2026</a><br>
+      <a href="https://kichiemon.dev">kichiemon.dev</a><br>
+      <a href="https://apps.kichiemon.dev">apps.kichiemon.dev</a></p>
+      <p>Built December 2026.</p>
+    </div>
+  </footer>
+</main>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }
+  }, { threshold: 0.08 });
+  document.querySelectorAll('section, .theme, .app-group').forEach((el) => {
+    el.classList.add('reveal');
+    io.observe(el);
+  });
+</script>
+</body>
+</html>
