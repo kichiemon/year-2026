@@ -24,8 +24,16 @@ SCHEMA = {
         "headline": {"type": "string"},
         "dek": {"type": "string"},
         "intro": {"type": "array", "items": {"type": "string"}},
+        "months": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {"month": {"type": "string"}, "line": {"type": "string"}},
+                "required": ["month", "line"],
+            },
+        },
     },
-    "required": ["headline", "dek", "intro"],
+    "required": ["headline", "dek", "intro", "months"],
 }
 
 # build.py fills these placeholders from the archive, so the prose can never
@@ -52,6 +60,12 @@ Write:
   the year started and what changed. Second: what is live now and where the
   directory statuses come from. Third: what the machine numbers below are for.
 - Never state a number yourself: use the placeholders.
+- months: one entry for every month in the data, keeping the month keys exactly
+  as given ("2026-08"). "line" is one sentence of at most 18 words, first person,
+  that says what changed that month compared with the one before. Write no digits
+  at all in "line": the counts are printed in the table beside it, so describe
+  the shape instead (a month that barely ran, the month the loop started, a
+  month that doubled).
 
 Placeholders available: """ + json.dumps(PLACEHOLDERS, indent=2) + """
 
@@ -66,6 +80,7 @@ def main() -> int:
     archive = json.load(open(ARCHIVE))
     payload = {
         "stats": archive["stats"],
+        "coverage": archive.get("coverage"),
         "months": archive["months"],
         "daily_apps": [{"month": m["month"], "count": len(m["apps"])} for m in archive["daily_apps"]],
         "app_directory": archive["app_directory"],

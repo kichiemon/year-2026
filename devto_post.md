@@ -8,7 +8,7 @@ tags: devchallenge, newyearchallenge, ai, showdev
 
 ## What I Built
 
-A one-page archive of my 2026, generated from the logs my own machine had already been keeping: 5,612 agent sessions, 434,920 messages, 219,263 tool calls, 1.11B input tokens, 147 scaffolded iOS apps, 14 apps listed on my directory, 106 live cron jobs out of 150, and 437 skills.
+A one-page archive of my 2026, generated from the logs my own machine had already been keeping: 5,623 agent sessions, 435,249 messages, 219,421 tool calls, 1.11B input tokens, 147 scaffolded iOS apps, 14 apps listed on my directory, 107 live cron jobs out of 150, and 441 skills.
 
 The deliberate choice was what to leave out. 2026 was not a year of finished products — of the 147 iOS apps I scaffolded, 2 are on the App Store, 1 is in review and 11 of the 14 directory entries are not listed. Seven apps are live on the developer account in total; five of those shipped in 2026 and two predate the loop. So the archive does not pretend to be a highlight reel. It records the factory: the loop that scaffolds, captures, and submits apps, and the agent fleet that has been driving it since August.
 
@@ -43,11 +43,11 @@ Two things bit me during collection and are worth passing on:
 - Timestamps in the session DB are epoch floats, not strings. My first `WHERE started_at >= '2026-01-01'` query returned zero rows.
 - `urllib` got a 403 from Cloudflare when scraping my own site; a `curl` subprocess through the same network went through fine.
 
-**2. Narrate (Google AI).** `scripts/narrate.py` pipes `data/archive.json` into Gemini through the `gemini-api` CLI with a JSON response schema and asks for a headline, a deck and a three-paragraph first-person intro. The prompt forbids invented facts and marketing language, and it forbids the model from typing any count at all: where a number belongs it has to emit a placeholder such as `{live_in_dir}` or `{scaffolded}`, which `build.py` fills from the archive.
+**2. Narrate (Google AI).** `scripts/narrate.py` pipes `data/archive.json` into Gemini through the `gemini-api` CLI with a JSON response schema and asks for a headline, a deck, a three-paragraph first-person intro, and one line per month that says what changed since the month before. The prompt forbids invented facts and marketing language, and it forbids the model from typing any count at all: where a number belongs it has to emit a placeholder such as `{live_in_dir}` or `{scaffolded}`, which `build.py` fills from the archive. The month lines are forbidden from containing digits at all — the counts sit in the table next to them — so the model can only describe shape: a month that barely ran, the month the loop started, the month that doubled.
 
 Gemini's draft was the start, not the finished copy (the committed run used the free-tier `gemini-4-hydrogen`; the default model was rate-limited at zero tokens per minute on the free plan). What survived into the live page is a headline, a deck and three short paragraphs; everything it wrote that only restated a number the page already shows was cut. The section that explains the site's methods was also trimmed to what is actually true of the build.
 
-**3. Build.** `scripts/build.py` renders `site/index.html` from both JSON files. Static HTML, one inline stylesheet, no runtime dependencies. Deployed with `wrangler pages deploy` to Cloudflare Pages. The whole page is 29 KB.
+**3. Build.** `scripts/build.py` renders `site/index.html` from both JSON files. Static HTML, one inline stylesheet, no runtime dependencies. Deployed with `wrangler pages deploy` to Cloudflare Pages. The whole page is 30 KB.
 
 A few implementation details that mattered:
 
@@ -76,4 +76,6 @@ The fix is a small module that asks the public iTunes lookup API who this develo
 
 Gemini writes the lead copy through `scripts/narrate.py`, which is called with the collected JSON and a response schema. The split of work is deliberate. The deterministic part (counting, ranking, App Store status lookup) stays in Python so anyone can audit it; the interpretive part (which outcome the year is really about, and how to say it in three paragraphs) is the model's.
 
-It is constrained twice. The model may not type a number — only `{placeholder}` tokens that the build resolves from `data/archive.json` — and the prompt forbids invented facts and marketing language. The draft is then edited by hand. Both halves are in the repo: `narrate.py` regenerates the draft, and `data/narrative.json` is the committed result.
+It is constrained twice. The model may not type a number — only `{placeholder}` tokens that the build resolves from `data/archive.json`, and zero digits in the month lines — and the prompt forbids invented facts and marketing language. It runs twice over: once for the lead copy, and once for the five month readings that sit under the activity table, which are pure interpretation of numbers already printed above them.
+
+The draft is then edited by hand. Both halves are in the repo: `narrate.py` regenerates the draft, and `data/narrative.json` is the committed result.

@@ -60,6 +60,16 @@ def hermes_activity():
     return months, totals
 
 
+def coverage():
+    """First and last day the session log actually covers (the DB starts mid-year)."""
+    db = os.path.join(HERMES, "state.db")
+    con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+    lo, hi = con.execute("select min(started_at), max(started_at) from sessions").fetchone()
+    con.close()
+    f = lambda ts: dt.datetime.fromtimestamp(ts).date().isoformat()
+    return {"first": f(lo), "last": f(hi)}
+
+
 def cron_fleet():
     path = os.path.join(HERMES, "cron", "jobs.json")
     raw = json.load(open(path))
@@ -139,6 +149,7 @@ def main():
             "apps_scaffolded": sum(len(a["apps"]) for a in apps),
             "repos": repo_count(),
         },
+        "coverage": coverage(),
         "months": months,
         "daily_apps": apps,
         "app_directory": app_directory(),

@@ -113,6 +113,17 @@
   .mrow:not(:first-child) { padding-left: 0.8rem; }
   .mv { font-family: "IBM Plex Mono", monospace; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
   .ml { font-size: 0.88rem; color: var(--mute); }
+  .month-notes { margin: 1.6rem 0 0; max-width: 46rem; }
+  .mn {
+    display: grid; grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 0 1.2rem; align-items: baseline;
+    margin: 0; padding: 0.55rem 0; border-bottom: 1px solid var(--rule);
+  }
+  .mn-m {
+    font-family: "IBM Plex Mono", monospace; font-size: 0.72rem;
+    letter-spacing: 0.04em; color: var(--mute);
+  }
+  .mn-t { font-size: 1rem; color: var(--ink-soft); }
 
   /* ---------- tables ---------- */
   .table-wrap { overflow-x: auto; position: relative; }
@@ -193,7 +204,7 @@
 <header class="masthead">
   <div class="wrap">
     <div class="rule-top">
-      <span>2026 archive</span>
+      <span>2026 archive · session log 6 August – 31 December</span>
       <span>kichiemon.dev</span>
     </div>
     <h1>2 of 147 apps are live on the App Store.</h1>
@@ -355,9 +366,9 @@
 
   <section aria-labelledby="h-machine">
     <h2 id="h-machine">The machine that made them</h2>
-    <p class="note">Counted from the Hermes session database on one Mac, August to December. Activity, not output: it says how much was attempted.</p>
+    <p class="note">Counted from the Hermes session database on one Mac, 6 August to 31 December. Activity, not output: it says how much was attempted.</p>
     <div class="machine">
-      <div class="mrow"><span class="mv">5,612</span><span class="ml">sessions</span></div><div class="mrow"><span class="mv">434,920</span><span class="ml">messages</span></div><div class="mrow"><span class="mv">219,263</span><span class="ml">tool calls</span></div><div class="mrow"><span class="mv">1.11B</span><span class="ml">input tokens</span></div><div class="mrow"><span class="mv">103.3M</span><span class="ml">output tokens</span></div>
+      <div class="mrow"><span class="mv">5,623</span><span class="ml">sessions</span></div><div class="mrow"><span class="mv">435,249</span><span class="ml">messages</span></div><div class="mrow"><span class="mv">219,421</span><span class="ml">tool calls</span></div><div class="mrow"><span class="mv">1.11B</span><span class="ml">input tokens</span></div><div class="mrow"><span class="mv">103.7M</span><span class="ml">output tokens</span></div>
     </div>
     <div class="table-wrap" style="margin-top:1.5rem">
       <table>
@@ -394,9 +405,9 @@
       <tr>
         <th scope="row">October 2026</th>
         <td class="num">1,166</td>
-        <td class="num">51,396</td>
-        <td class="num">25,149</td>
-        <td class="num">216.8M</td>
+        <td class="num">51,334</td>
+        <td class="num">25,110</td>
+        <td class="num">216.9M</td>
         <td class="num">13.4M</td>
         <td class="bar-cell"><span class="bar" style="--w:23%"></span></td>
       </tr>
@@ -411,28 +422,32 @@
       </tr>
       <tr>
         <th scope="row">December 2026</th>
-        <td class="num">2,135</td>
-        <td class="num">152,337</td>
-        <td class="num">76,762</td>
-        <td class="num">372.7M</td>
-        <td class="num">30.5M</td>
+        <td class="num">2,146</td>
+        <td class="num">152,728</td>
+        <td class="num">76,959</td>
+        <td class="num">374.2M</td>
+        <td class="num">30.8M</td>
         <td class="bar-cell"><span class="bar" style="--w:70%"></span></td>
       </tr>
         </tbody>
         <tfoot>
         <tr>
           <th scope="row">Total</th>
-          <td class="num">5,612</td>
-          <td class="num">434,920</td>
-          <td class="num">219,263</td>
+          <td class="num">5,623</td>
+          <td class="num">435,249</td>
+          <td class="num">219,421</td>
           <td class="num">1.11B</td>
-          <td class="num">103.3M</td>
+          <td class="num">103.7M</td>
           <td class="bar-cell"></td>
         </tr>
         </tfoot>
       </table>
     </div>
-    <p class="note">Also on disk at year end: 106 of 150 cron jobs enabled, 437 skill files, 86 git repositories.</p>
+    <div class="month-notes">
+      <p class="mn"><span class="mn-m">August</span><span class="mn-t">Sessions started partway through the month, kept light while the baseline was being set up.</span></p><p class="mn"><span class="mn-m">September</span><span class="mn-t">Roughly double August on sessions, messages and tool calls.</span></p><p class="mn"><span class="mn-m">October</span><span class="mn-t">Went from steady experiments to heavy automation, multiplying sessions and tool calls over September.</span></p><p class="mn"><span class="mn-m">November</span><span class="mn-t">The daily app loop started here, and this was the peak month for messages, tool calls and tokens.</span></p><p class="mn"><span class="mn-m">December</span><span class="mn-t">Sessions held flat while messages and tokens fell, even as scaffolded apps jumped sharply.</span></p>
+    </div>
+    <p class="note">Those lines are Gemini's, written from the table above and allowed no digits of its own.</p>
+    <p class="note">Also on disk at year end: 107 of 150 cron jobs enabled, 441 skill files, 87 git repositories.</p>
   </section>
 
   <section aria-labelledby="h-apps">
@@ -497,8 +512,8 @@
   <footer>
     <div>
       <h3>How this page was made</h3>
-      <p><code>scripts/collect.py</code> reads <code>~/.hermes/state.db</code>, the cron registry, <code>~/.hermes/skills</code>, the DailyApps folder and apps.kichiemon.dev, and writes <code>data/archive.json</code>. <code>scripts/build.py</code> renders this single static HTML file from it. The framing was drafted with Gemini and edited by hand; the figures were never typed by hand.</p>
-      <p>The counts cover August to December because the session database starts in August.</p>
+      <p><code>scripts/collect.py</code> reads <code>~/.hermes/state.db</code>, the cron registry, <code>~/.hermes/skills</code>, the DailyApps folder and apps.kichiemon.dev, and writes <code>data/archive.json</code>. <code>scripts/build.py</code> renders this single static HTML file from it. <code>scripts/narrate.py</code> sends the collected JSON to Gemini with a response schema and gets back the headline, the deck and the five month lines; the draft is edited by hand, and the figures were never typed by hand.</p>
+      <p>The counts cover 6 August to 31 December because the session database begins in August 2026, so this archive is the last five months of the year, not all twelve. The apps section is narrower still: the scaffolding loop ran from November.</p>
     </div>
     <div>
       <h3>Elsewhere</h3>

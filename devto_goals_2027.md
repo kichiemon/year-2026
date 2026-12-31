@@ -14,7 +14,7 @@ The full ledger is at [year-2026.pages.dev](https://year-2026.pages.dev) if you 
 
 That is the whole lesson of 2026 in three sentences. The factory worked — I could generate, build, screenshot and submit an app without touching Xcode by hand — but output speed was never the bottleneck. The bottleneck is everything that happens after the last `git commit`: store listings, screenshots that pass review, privacy pages, a reason for a stranger to install it, and the patience to run the loop long enough for one app to get downloads.
 
-I also ran an agent fleet all year (5,612 sessions, 219,263 tool calls, 106 live cron jobs), and it produced the same asymmetry in a different form: a lot of motion, a modest number of things that a person outside my machine actually used.
+I also ran an agent fleet all year (5,623 sessions, 219,421 tool calls, 107 live cron jobs), and it produced the same asymmetry in a different form: a lot of motion, a modest number of things that a person outside my machine actually used.
 
 So my 2027 goals are mostly about narrowing.
 
@@ -26,7 +26,7 @@ I already have the pipeline. What I do not have is a definition of done that a s
 
 ## 2. Kill half the cron jobs, and let the survivors prove themselves
 
-150 cron jobs, 106 enabled, 44 disabled. Some of those jobs exist because a good idea appeared at 2am and was easier to schedule than to evaluate. Every one of them costs attention when it fails silently.
+150 cron jobs, 107 enabled, 43 disabled. Some of those jobs exist because a good idea appeared at 2am and was easier to schedule than to evaluate. Every one of them costs attention when it fails silently.
 
 The rule for 2027: a job that has not produced a measurable result in a month gets deleted, not paused. I want a smaller fleet I actually read the output of, and I want the number of jobs to fall until each one has a consumer.
 
@@ -44,7 +44,7 @@ One number, checked weekly, written down. If a project has no outside number, th
 
 ## 4. Write less code that only I can run
 
-I have 86 local repositories and a fleet of custom scripts. That is a private workshop, and private workshops are hard to hand over, hard to return to after a month away, and impossible for anyone else to help with.
+I have 87 local repositories and a fleet of custom scripts. That is a private workshop, and private workshops are hard to hand over, hard to return to after a month away, and impossible for anyone else to help with.
 
 I want at least three of those tools to work for someone who is not me: a README a stranger can follow, a clean install, an issue tracker that does not depend on me remembering the context. `simshot` and my App Store Connect CLI are the first candidates, because they solve a problem every iOS developer has and they already run outside my machine.
 

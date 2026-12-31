@@ -5,5 +5,27 @@
     "I build small iOS apps. Through most of 2026 each one took a weekend of my own time. In November a scaffolding loop started turning out a new app roughly every day: {scaffolded} since, which is more than I could screenshot, write copy for and submit.",
     "{live} apps are live on the account now, {live_2026} of them released in 2026. The directory at apps.kichiemon.dev holds {listed} entries and had Caffeinely marked as in review and SudokuFlow as unlisted, though both had been on sale since November; that page now reads its statuses from the App Store lookup API instead.",
     "So the page leads with what is actually listed. The sessions, tokens and cron jobs below explain how the queue got that long; they are not the achievement."
+  ],
+  "months": [
+    {
+      "month": "2026-08",
+      "line": "Sessions started partway through the month, kept light while the baseline was being set up."
+    },
+    {
+      "month": "2026-09",
+      "line": "Roughly double August on sessions, messages and tool calls."
+    },
+    {
+      "month": "2026-10",
+      "line": "Went from steady experiments to heavy automation, multiplying sessions and tool calls over September."
+    },
+    {
+      "month": "2026-11",
+      "line": "The daily app loop started here, and this was the peak month for messages, tool calls and tokens."
+    },
+    {
+      "month": "2026-12",
+      "line": "Sessions held flat while messages and tokens fell, even as scaffolded apps jumped sharply."
+    }
   ]
 }

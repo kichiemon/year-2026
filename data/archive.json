@@ -1,19 +1,23 @@
 {
   "year": 2026,
-  "generated_at": "2026-12-31T13:15:10",
+  "generated_at": "2026-12-31T14:44:10",
   "stats": {
-    "agent_sessions": 5612,
-    "agent_messages": 434920,
-    "tool_calls": 219263,
-    "input_tokens": 1105691889,
-    "output_tokens": 103337601,
+    "agent_sessions": 5623,
+    "agent_messages": 435249,
+    "tool_calls": 219421,
+    "input_tokens": 1107250505,
+    "output_tokens": 103654226,
     "cron_jobs": {
       "total": 150,
-      "enabled": 106
+      "enabled": 107
     },
-    "skills": 437,
+    "skills": 441,
     "apps_scaffolded": 147,
-    "repos": 86
+    "repos": 87
+  },
+  "coverage": {
+    "first": "2026-08-06",
+    "last": "2026-12-31"
   },
   "months": [
     {
@@ -35,10 +39,10 @@
     {
       "month": "2026-10",
       "sessions": 1166,
-      "messages": 51396,
-      "tool_calls": 25149,
-      "input_tokens": 216832040,
-      "output_tokens": 13368112
+      "messages": 51334,
+      "tool_calls": 25110,
+      "input_tokens": 216877639,
+      "output_tokens": 13368158
     },
     {
       "month": "2026-11",
@@ -50,11 +54,11 @@
     },
     {
       "month": "2026-12",
-      "sessions": 2135,
-      "messages": 152337,
-      "tool_calls": 76762,
-      "input_tokens": 372733526,
-      "output_tokens": 30519630
+      "sessions": 2146,
+      "messages": 152728,
+      "tool_calls": 76959,
+      "input_tokens": 374246543,
+      "output_tokens": 30836209
     }
   ],
   "daily_apps": [

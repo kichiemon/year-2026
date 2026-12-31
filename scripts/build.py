@@ -45,6 +45,11 @@ def month_label(m: str) -> str:
     return f"{MONTH_NAMES[int(mo) - 1]} {y}"
 
 
+def day_label(iso: str) -> str:
+    y, mo, d = iso.split("-")
+    return f"{int(d)} {MONTH_NAMES[int(mo) - 1]}"
+
+
 def esc(s) -> str:
     return html.escape(str(s))
 
@@ -168,6 +173,16 @@ FILL = {"scaffolded": n(scaffolded), "live": str(live), "live_2026": str(len(liv
 headline = NARR["headline"].format_map(FILL)
 dek = NARR["dek"].format_map(FILL)
 intro_html = "".join("<p>" + esc(p.format_map(FILL)) + "</p>" for p in NARR["intro"] if p.strip())
+
+cov = ARCHIVE.get("coverage", {})
+cov_from = day_label(cov["first"]) if cov.get("first") else "August"
+cov_to = day_label(cov["last"]) if cov.get("last") else "December"
+
+month_notes = {m["month"]: m["line"] for m in NARR.get("months", [])}
+month_notes_html = "".join(
+    f'<p class="mn"><span class="mn-m">{esc(MONTH_NAMES[int(m["month"].split("-")[1]) - 1])}</span>'
+    f'<span class="mn-t">{esc(month_notes[m["month"]])}</span></p>'
+    for m in months if m["month"] in month_notes)
 
 machine = [
     (n(stats["agent_sessions"]), "sessions"),
@@ -295,6 +310,17 @@ PAGE = f"""<!DOCTYPE html>
   .mrow:not(:first-child) {{ padding-left: 0.8rem; }}
   .mv {{ font-family: "IBM Plex Mono", monospace; font-size: 1.05rem; font-variant-numeric: tabular-nums; }}
   .ml {{ font-size: 0.88rem; color: var(--mute); }}
+  .month-notes {{ margin: 1.6rem 0 0; max-width: 46rem; }}
+  .mn {{
+    display: grid; grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 0 1.2rem; align-items: baseline;
+    margin: 0; padding: 0.55rem 0; border-bottom: 1px solid var(--rule);
+  }}
+  .mn-m {{
+    font-family: "IBM Plex Mono", monospace; font-size: 0.72rem;
+    letter-spacing: 0.04em; color: var(--mute);
+  }}
+  .mn-t {{ font-size: 1rem; color: var(--ink-soft); }}
 
   /* ---------- tables ---------- */
   .table-wrap {{ overflow-x: auto; position: relative; }}
@@ -375,7 +401,7 @@ PAGE = f"""<!DOCTYPE html>
 <header class="masthead">
   <div class="wrap">
     <div class="rule-top">
-      <span>2026 archive</span>
+      <span>2026 archive · session log {esc(cov_from)} – {esc(cov_to)}</span>
       <span>kichiemon.dev</span>
     </div>
     <h1>{esc(headline)}</h1>
@@ -422,7 +448,7 @@ PAGE = f"""<!DOCTYPE html>
 
   <section aria-labelledby="h-machine">
     <h2 id="h-machine">The machine that made them</h2>
-    <p class="note">Counted from the Hermes session database on one Mac, August to December. Activity, not output: it says how much was attempted.</p>
+    <p class="note">Counted from the Hermes session database on one Mac, {esc(cov_from)} to {esc(cov_to)}. Activity, not output: it says how much was attempted.</p>
     <div class="machine">
       {machine_html}
     </div>
@@ -445,6 +471,10 @@ PAGE = f"""<!DOCTYPE html>
         </tfoot>
       </table>
     </div>
+    <div class="month-notes">
+      {month_notes_html}
+    </div>
+    <p class="note">Those lines are Gemini's, written from the table above and allowed no digits of its own.</p>
     <p class="note">Also on disk at year end: {n(stats['cron_jobs']['enabled'])} of {n(stats['cron_jobs']['total'])} cron jobs enabled, {n(stats['skills'])} skill files, {n(stats['repos'])} git repositories.</p>
   </section>
 
@@ -470,8 +500,8 @@ PAGE = f"""<!DOCTYPE html>
   <footer>
     <div>
       <h3>How this page was made</h3>
-      <p><code>scripts/collect.py</code> reads <code>~/.hermes/state.db</code>, the cron registry, <code>~/.hermes/skills</code>, the DailyApps folder and apps.kichiemon.dev, and writes <code>data/archive.json</code>. <code>scripts/build.py</code> renders this single static HTML file from it. The framing was drafted with Gemini and edited by hand; the figures were never typed by hand.</p>
-      <p>The counts cover August to December because the session database starts in August.</p>
+      <p><code>scripts/collect.py</code> reads <code>~/.hermes/state.db</code>, the cron registry, <code>~/.hermes/skills</code>, the DailyApps folder and apps.kichiemon.dev, and writes <code>data/archive.json</code>. <code>scripts/build.py</code> renders this single static HTML file from it. <code>scripts/narrate.py</code> sends the collected JSON to Gemini with a response schema and gets back the headline, the deck and the five month lines; the draft is edited by hand, and the figures were never typed by hand.</p>
+      <p>The counts cover {esc(cov_from)} to {esc(cov_to)} because the session database begins in August 2026, so this archive is the last five months of the year, not all twelve. The apps section is narrower still: the scaffolding loop ran from November.</p>
     </div>
     <div>
       <h3>Elsewhere</h3>
