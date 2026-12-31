@@ -2,8 +2,8 @@
 """Generate the human-written parts of the archive with Gemini (Google AI).
 
 Takes the collected numbers in data/archive.json and asks Gemini for the
-month-by-month story plus a first-person intro. Output goes to
-data/narrative.json so the site can stay a plain static build.
+headline, dek and first-person intro, with `{placeholder}` counts that build.py
+fills from the archive. Output goes to data/narrative.json.
 
 Run:  GEMINI_API_KEY=... python3 scripts/narrate.py
 """
@@ -22,45 +22,41 @@ SCHEMA = {
     "type": "object",
     "properties": {
         "headline": {"type": "string"},
-        "intro": {"type": "string"},
-        "months": {
-            "type": "object",
-            "additionalProperties": {"type": "string"},
-        },
-        "themes": {
-            "type": "array",
-            "items": {
-                "type": "object",
-                "properties": {
-                    "title": {"type": "string"},
-                    "body": {"type": "string"},
-                },
-                "required": ["title", "body"],
-            },
-        },
+        "dek": {"type": "string"},
+        "intro": {"type": "array", "items": {"type": "string"}},
     },
-    "required": ["headline", "intro", "months", "themes"],
+    "required": ["headline", "dek", "intro"],
 }
 
-PROMPT = """You are writing the human narrative for a personal "2026 year in review"
-archive built by a solo developer. Below is the raw data collected from his own
-machine: an agent fleet (Hermes) session log, a cron registry, a skills library,
-146 scaffolded iOS apps, 14 apps listed on his directory, five live sites and
-three internal tools.
+# build.py fills these placeholders from the archive, so the prose can never
+# disagree with the counts
+PLACEHOLDERS = {
+    "scaffolded": "iOS apps scaffolded this year",
+    "listed": "apps listed on the developer's directory page",
+    "live_in_dir": "of those listed apps, how many are live on the App Store",
+    "live": "apps live on the App Store under the developer account",
+    "live_2026": "of the live apps, how many were released in 2026",
+    "in_review": "directory apps currently in App Store review",
+}
+
+PROMPT = """You are writing the lead copy for a personal "2026 archive" page built
+by a solo developer. The page itself is a data book: below the lead, every number
+is rendered from a collector, and the lead must not restate the tables.
 
 Write:
-- headline: one short line (max 60 chars) that captures the year without hype.
-- intro: two short paragraphs of first person plural-free prose ("I" voice) about
-  what 2026 actually was: building a factory rather than individual products.
-- months: one sentence per month present in the data, keyed by "YYYY-MM". Be
-  specific and quote a real number from that month. Plain, dry, confident.
-- themes: exactly 4 items with a short title and 2-3 sentences each. Ground every
-  claim in the numbers. Themes should explain the shape of the year: the shift to
-  agents, the app factory, the sites, and what measurement/instrumentation meant.
+- headline: one short line, at most 70 characters, that names the outcome of the
+  year without hype. Use the {live_in_dir} and {scaffolded} placeholders where the
+  counts belong.
+- dek: one sentence, max 40 words, that tells who shipped what and when.
+- intro: exactly three short paragraphs in the first person. First paragraph: how
+  the year started and what changed. Second: what is live now and where the
+  directory statuses come from. Third: what the machine numbers below are for.
+- Never state a number yourself: use the placeholders.
 
-Rules: no exclamation marks, no marketing language, no "revolutionary", no
-"game-changer", no bullet points inside strings, no invented facts. If a fact is
-not in the data, do not state it. Write in English.
+Placeholders available: """ + json.dumps(PLACEHOLDERS, indent=2) + """
+
+Rules: no exclamation marks, no marketing language, no hype adjectives, no
+em dashes stacked as list separators, no invented facts, English only.
 
 DATA:
 """
@@ -85,14 +81,18 @@ def main() -> int:
         "store": False,
     }
     prompt = PROMPT + json.dumps(payload, ensure_ascii=False, indent=2)
-    proc = subprocess.run(
-        ["gemini-api", "generate", "-m", "gemini-helium", "--stream=false", "-o", "json",
-         "--stdin", "--body", json.dumps(body)],
-        input=prompt, capture_output=True, text=True,
-    )
-    if proc.returncode != 0:
-        print(proc.stderr[-2000:], file=sys.stderr)
-        return proc.returncode
+    model = os.environ.get("GEMINI_MODEL", "gemini-4-neon")
+    for attempt in range(2):
+        proc = subprocess.run(
+            ["gemini-api", "generate", "-m", model, "--stream=false", "-o", "json",
+             "--stdin", "--body", json.dumps(body)],
+            input=prompt, capture_output=True, text=True,
+        )
+        if proc.returncode == 0:
+            break
+        print(proc.stdout[-800:] or proc.stderr[-800:], file=sys.stderr)
+        if attempt == 1:
+            return proc.returncode
 
     raw = proc.stdout
     # `--stream=false -o json` returns steps[] with model_output text
