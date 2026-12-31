@@ -16,6 +16,13 @@ import os
 import re
 import sqlite3
 import subprocess
+import sys
+
+# Live/not-live on the App Store comes from the iTunes lookup API, not from the
+# directory's hand-typed status strings (those go stale: two apps were listed
+# while the directory still said "in review").
+sys.path.insert(0, os.path.join(os.path.expanduser("~"), ".hermes", "scripts"))
+from app_store_live import live_apps, match_slug  # noqa: E402
 
 HOME = os.path.expanduser("~")
 HERMES = os.path.join(HOME, ".hermes")
@@ -90,9 +97,24 @@ def app_directory():
     item = re.compile(
         r'<span class="n">(?P<name>[^<]+)</span>'
         r'<span class="t">(?P<tagline>[^<]+)</span>'
-        r'<span class="s">(?P<status>[^<]+)</span>'
+        r'<span class="s">(?P<status>.*?)</span>'
     )
-    return [m.groupdict() for m in item.finditer(html)]
+    entries = [m.groupdict() for m in item.finditer(html)]
+    for e in entries:
+        # the status cell can wrap its label in <a> once an app is live
+        e["status"] = re.sub(r"<[^>]+>", "", e["status"]).strip()
+    live = live_apps()
+    for e in entries:
+        hit = match_slug(live, e["name"].lower())
+        if hit:
+            e["status"] = "App Store で配信中"
+            e["status_en"] = "Live on the App Store"
+            e["store_url"] = hit["url"]
+            e["version"] = hit["version"]
+            e["released"] = hit["released"]
+        else:
+            e["status_en"] = "App Store 審査中" if "審査" in e["status"] else "Not on the App Store"
+    return entries
 
 
 def repo_count():
@@ -120,6 +142,7 @@ def main():
         "months": months,
         "daily_apps": apps,
         "app_directory": app_directory(),
+        "app_store": sorted(live_apps(), key=lambda a: a["released"], reverse=True),
         "sites": [
             {"name": "codesnavi.com", "what": "A Japanese savings and points site, published by a fully scheduled pipeline.",
              "url": "https://codesnavi.com"},

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>146 apps scaffolded. 0 on sale. — 2026 archive</title>
-<meta name="description" content="Two are with Apple in review. Everything else is a queue, and the queue is what one machine logged in 2026.">
+<title>2 of 147 apps are live on the App Store. — 2026 archive</title>
+<meta name="description" content="Seven are live on the developer account in total, 5 of them released in 2026. These two arrived in the last six weeks; the rest is a queue, and the queue is what one machine logged.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,600;1,6..72,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -136,6 +136,9 @@
   }
   .tagline { font-family: "Newsreader", serif; color: var(--ink-soft); }
   .status.is-review { color: var(--accent); }
+  .status.is-live a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent); }
+  .status.is-live a:hover { color: var(--accent); }
+  .num-ish { font-family: "IBM Plex Mono", monospace; font-size: 0.84rem; color: var(--ink-soft); white-space: nowrap; }
   .status { font-family: "IBM Plex Mono", monospace; font-size: 0.76rem; color: var(--mute); white-space: nowrap; }
 
   /* ---------- apps wall ---------- */
@@ -193,20 +196,19 @@
       <span>2026 archive</span>
       <span>kichiemon.dev</span>
     </div>
-    <h1>146 apps scaffolded. 0 on sale.</h1>
-    <p class="dek">Two are with Apple in review. Everything else is a queue, and the queue is what one machine logged in 2026.</p>
+    <h1>2 of 147 apps are live on the App Store.</h1>
+    <p class="dek">Seven are live on the developer account in total, 5 of them released in 2026. These two arrived in the last six weeks; the rest is a queue, and the queue is what one machine logged.</p>
     <div class="funnel">
-      <div class="frow"><span class="fv">146</span><span class="fl">iOS apps scaffolded <span class="fn">Nov–Dec</span></span><span class="ftrack" aria-hidden="true"><span class="fb" style="--w:100.0%"></span></span></div>
-      <div class="frow"><span class="fv">14</span><span class="fl">listed on apps.kichiemon.dev</span><span class="ftrack" aria-hidden="true"><span class="fb" style="--w:9.6%"></span></span></div>
-      <div class="frow"><span class="fv">2</span><span class="fl">in App Store review <span class="fn">— One Take, Caffeinely</span></span><span class="ftrack" aria-hidden="true"><span class="fb" style="--w:1.4%"></span></span></div>
-      <div class="frow"><span class="fv">0</span><span class="fl">live on the App Store</span><span class="ftrack" aria-hidden="true"></span></div>
+      <div class="frow"><span class="fv">147</span><span class="fl">iOS apps scaffolded <span class="fn">Nov–Dec</span></span><span class="ftrack" aria-hidden="true"><span class="fb" style="--w:100.0%"></span></span></div>
+      <div class="frow"><span class="fv">14</span><span class="fl">listed on apps.kichiemon.dev</span><span class="ftrack" aria-hidden="true"><span class="fb" style="--w:9.5%"></span></span></div>
+      <div class="frow"><span class="fv">2</span><span class="fl">live on the App Store <span class="fn">— Caffeinely, SudokuFlow</span></span><span class="ftrack" aria-hidden="true"><span class="fb" style="--w:1.4%"></span></span></div>
     </div>
   </div>
 </header>
 
 <main class="wrap">
   <section class="intro" aria-label="Introduction">
-    <p>I build small iOS apps. For most of 2026 the bottleneck was the building itself: one app could take a weekend. From November that changed. A scaffolding loop turned out a new app roughly every day, and the queue of unfinished ones grew faster than I could screenshot, write copy for and submit.</p><p>So this page starts at the end of the pipeline and works backwards. What is actually listed, what is waiting on Apple, and only then the sessions, tokens and cron jobs that explain why the queue looks the way it does.</p><p>Most of what the machine produced is not for sale, and that is the first thing this page says.</p>
+    <p>I build small iOS apps. Through most of 2026 each one took a weekend of my own time. In November a scaffolding loop started turning out a new app roughly every day: 147 since, which is more than I could screenshot, write copy for and submit.</p><p>7 apps are live on the account now, 5 of them released in 2026. The directory at apps.kichiemon.dev holds 14 entries and had Caffeinely marked as in review and SudokuFlow as unlisted, though both had been on sale since November; that page now reads its statuses from the App Store lookup API instead.</p><p>So the page leads with what is actually listed. The sessions, tokens and cron jobs below explain how the queue got that long; they are not the achievement.</p>
   </section>
 
   <section aria-labelledby="h-directory">
@@ -215,9 +217,39 @@
       <table>
         <caption>Directory entries with their App Store status on 2026-12-31. Taglines are the Japanese copy shipped with each app.</caption>
         <thead>
-          <tr><th scope="col">App</th><th scope="col">What it does</th><th scope="col">Status</th></tr>
+          <tr><th scope="col">App</th><th scope="col">Tagline</th><th scope="col">Status</th></tr>
         </thead>
         <tbody>
+      <tr>
+        <th scope="row">Caffeinely</th>
+        <td class="tagline" lang="ja">22時に飲んだコーヒーが、何時に抜けるか。</td>
+        <td class="status is-live"><a href="https://apps.apple.com/jp/app/caffeinely-%E3%82%AB%E3%83%95%E3%82%A7%E3%82%A4%E3%83%B3%E7%AE%A1%E7%90%86/id6830730067?uo=4" rel="noopener">Live on the App Store</a></td>
+      </tr>
+      <tr>
+        <th scope="row">Nines</th>
+        <td class="tagline" lang="ja">紙のスコアカードを、そのまま。</td>
+        <td class="status">Not on the App Store</td>
+      </tr>
+      <tr>
+        <th scope="row">SudokuFlow</th>
+        <td class="tagline" lang="ja">1問だけ、静かに解く。</td>
+        <td class="status is-live"><a href="https://apps.apple.com/jp/app/%E6%95%B0%E7%8B%AC-%E3%83%8A%E3%83%B3%E3%83%97%E3%83%AC-sudokuflow/id6834471386?uo=4" rel="noopener">Live on the App Store</a></td>
+      </tr>
+      <tr>
+        <th scope="row">TileShift</th>
+        <td class="tagline" lang="ja">余計なものを削ったスライドパズル。</td>
+        <td class="status">Not on the App Store</td>
+      </tr>
+      <tr>
+        <th scope="row">Verso</th>
+        <td class="tagline" lang="ja">名刺の裏に、ひとこと。</td>
+        <td class="status">Not on the App Store</td>
+      </tr>
+      <tr>
+        <th scope="row">Driftly</th>
+        <td class="tagline" lang="ja">機械式時計の日差を、数字で。</td>
+        <td class="status">Not on the App Store</td>
+      </tr>
       <tr>
         <th scope="row">Rentime</th>
         <td class="tagline" lang="ja">賃貸の更新日を、逆算する。</td>
@@ -241,37 +273,7 @@
       <tr>
         <th scope="row">One Take</th>
         <td class="tagline" lang="ja">台本を貼って、タップして、ワンテイクで撮る。</td>
-        <td class="status is-review">In review</td>
-      </tr>
-      <tr>
-        <th scope="row">Caffeinely</th>
-        <td class="tagline" lang="ja">22時に飲んだコーヒーが、何時に抜けるか。</td>
-        <td class="status is-review">In review</td>
-      </tr>
-      <tr>
-        <th scope="row">Nines</th>
-        <td class="tagline" lang="ja">紙のスコアカードを、そのまま。</td>
-        <td class="status">Not on the App Store</td>
-      </tr>
-      <tr>
-        <th scope="row">SudokuFlow</th>
-        <td class="tagline" lang="ja">1問だけ、静かに解く。</td>
-        <td class="status">Not on the App Store</td>
-      </tr>
-      <tr>
-        <th scope="row">TileShift</th>
-        <td class="tagline" lang="ja">余計なものを削ったスライドパズル。</td>
-        <td class="status">Not on the App Store</td>
-      </tr>
-      <tr>
-        <th scope="row">Verso</th>
-        <td class="tagline" lang="ja">名刺の裏に、ひとこと。</td>
-        <td class="status">Not on the App Store</td>
-      </tr>
-      <tr>
-        <th scope="row">Driftly</th>
-        <td class="tagline" lang="ja">機械式時計の日差を、数字で。</td>
-        <td class="status">Not on the App Store</td>
+        <td class="status is-review">App Store 審査中</td>
       </tr>
       <tr>
         <th scope="row">OFUDA</th>
@@ -291,14 +293,71 @@
         </tbody>
       </table>
     </div>
-    <p class="note">12 of the 14 are not on the App Store yet. One Take, Caffeinely are with Apple. Nothing else from the 146 scaffolded apps has a public listing.</p>
+    <p class="note">11 of the 14 are not on the App Store yet, 1 is with Apple (One Take), and 2 are live.</p>
+  </section>
+
+  <section aria-labelledby="h-live">
+    <h2 id="h-live">On the App Store now</h2>
+    <div class="table-wrap">
+      <table>
+        <caption>Every app live under the developer account, read from the App Store lookup API on 2026-12-31.</caption>
+        <thead>
+          <tr><th scope="col">App</th><th scope="col">Released</th><th scope="col">Version</th><th scope="col">Price</th></tr>
+        </thead>
+        <tbody>
+      <tr>
+        <th scope="row"><a href="https://apps.apple.com/jp/app/%E6%95%B0%E7%8B%AC-%E3%83%8A%E3%83%B3%E3%83%97%E3%83%AC-sudokuflow/id6834471386?uo=4" rel="noopener">数独 ナンプレ SudokuFlow</a></th>
+        <td class="num-ish">2026-11-23</td>
+        <td class="num-ish">1.1.0</td>
+        <td class="num-ish">Free</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="https://apps.apple.com/jp/app/caffeinely-%E3%82%AB%E3%83%95%E3%82%A7%E3%82%A4%E3%83%B3%E7%AE%A1%E7%90%86/id6830730067?uo=4" rel="noopener">Caffeinely - カフェイン管理</a></th>
+        <td class="num-ish">2026-11-16</td>
+        <td class="num-ish">1.0.2</td>
+        <td class="num-ish">Free</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="https://apps.apple.com/jp/app/kanapp-%E7%B7%8F%E5%90%88%E6%96%87%E5%AD%97%E5%AD%A6%E7%BF%92%E3%81%A8%E3%81%AA%E3%81%9E%E3%82%8A%E6%9B%B8%E3%81%8D/id6787449396?uo=4" rel="noopener">Kanapp - 総合文字学習となぞり書き</a></th>
+        <td class="num-ish">2026-09-03</td>
+        <td class="num-ish">2.0</td>
+        <td class="num-ish">Free</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="https://apps.apple.com/jp/app/ai%E3%81%AC%E3%82%8A%E3%81%88%E3%83%A1%E3%83%BC%E3%82%AB%E3%83%BC-%E5%86%99%E7%9C%9F%E3%81%A7%E7%B0%A1%E5%8D%98%E5%A4%89%E6%8F%9B/id6755651516?uo=4" rel="noopener">AIぬりえメーカー 写真で簡単変換</a></th>
+        <td class="num-ish">2026-02-12</td>
+        <td class="num-ish">1.6</td>
+        <td class="num-ish">Free</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="https://apps.apple.com/jp/app/%E9%A3%9F%E4%BA%8B%E8%A8%98%E9%8C%B2-%E3%81%94%E3%81%AF%E3%82%93%E5%B8%B3/id6758532855?uo=4" rel="noopener">食事記録：ごはん帳</a></th>
+        <td class="num-ish">2026-02-10</td>
+        <td class="num-ish">4.1</td>
+        <td class="num-ish">Free</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="https://apps.apple.com/jp/app/%E3%83%84%E3%82%A4%E3%83%B3%E3%83%9E%E3%83%BC%E3%82%AF-%E3%82%A2%E3%83%AA%E3%83%BC%E3%83%8A/id6752866197?uo=4" rel="noopener">ツインマーク・アリーナ</a></th>
+        <td class="num-ish">2025-11-10</td>
+        <td class="num-ish">1.13.2</td>
+        <td class="num-ish">Free</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="https://apps.apple.com/jp/app/%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF%E3%83%91%E3%82%BA%E3%83%AB-block-harmonics/id6752220613?uo=4" rel="noopener">ブロックパズル - Block Harmonics</a></th>
+        <td class="num-ish">2025-09-22</td>
+        <td class="num-ish">0.1.16</td>
+        <td class="num-ish">Free</td>
+      </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">145 of the 147 scaffolded apps are not on the App Store. The other 5 live apps on this account were released before the scaffolding loop, 5 of them in 2026.</p>
   </section>
 
   <section aria-labelledby="h-machine">
     <h2 id="h-machine">The machine that made them</h2>
     <p class="note">Counted from the Hermes session database on one Mac, August to December. Activity, not output: it says how much was attempted.</p>
     <div class="machine">
-      <div class="mrow"><span class="mv">5,597</span><span class="ml">sessions</span></div><div class="mrow"><span class="mv">433,587</span><span class="ml">messages</span></div><div class="mrow"><span class="mv">218,569</span><span class="ml">tool calls</span></div><div class="mrow"><span class="mv">1.10B</span><span class="ml">input tokens</span></div><div class="mrow"><span class="mv">103.0M</span><span class="ml">output tokens</span></div>
+      <div class="mrow"><span class="mv">5,612</span><span class="ml">sessions</span></div><div class="mrow"><span class="mv">434,920</span><span class="ml">messages</span></div><div class="mrow"><span class="mv">219,263</span><span class="ml">tool calls</span></div><div class="mrow"><span class="mv">1.11B</span><span class="ml">input tokens</span></div><div class="mrow"><span class="mv">103.3M</span><span class="ml">output tokens</span></div>
     </div>
     <div class="table-wrap" style="margin-top:1.5rem">
       <table>
@@ -352,22 +411,22 @@
       </tr>
       <tr>
         <th scope="row">December 2026</th>
-        <td class="num">2,120</td>
-        <td class="num">151,004</td>
-        <td class="num">76,068</td>
-        <td class="num">369.2M</td>
-        <td class="num">30.1M</td>
-        <td class="bar-cell"><span class="bar" style="--w:69%"></span></td>
+        <td class="num">2,135</td>
+        <td class="num">152,337</td>
+        <td class="num">76,762</td>
+        <td class="num">372.7M</td>
+        <td class="num">30.5M</td>
+        <td class="bar-cell"><span class="bar" style="--w:70%"></span></td>
       </tr>
         </tbody>
         <tfoot>
         <tr>
           <th scope="row">Total</th>
-          <td class="num">5,597</td>
-          <td class="num">433,587</td>
-          <td class="num">218,569</td>
-          <td class="num">1.10B</td>
-          <td class="num">103.0M</td>
+          <td class="num">5,612</td>
+          <td class="num">434,920</td>
+          <td class="num">219,263</td>
+          <td class="num">1.11B</td>
+          <td class="num">103.3M</td>
           <td class="bar-cell"></td>
         </tr>
         </tfoot>
@@ -377,7 +436,7 @@
   </section>
 
   <section aria-labelledby="h-apps">
-    <h2 id="h-apps">The 146 names</h2>
+    <h2 id="h-apps">The 147 names</h2>
     <div class="app-months">
       
       <div class="app-group">
@@ -385,8 +444,8 @@
         <p class="app-list"><span class="app-name">Binder</span> <span class="app-name">Blink</span> <span class="app-name">Cafely</span> <span class="app-name">Contrastly</span> <span class="app-name">Duet</span> <span class="app-name">Fasten</span> <span class="app-name">Flipside</span> <span class="app-name">GiftVault</span> <span class="app-name">Giftly</span> <span class="app-name">HomeKeep</span> <span class="app-name">Kasure</span> <span class="app-name">Kindly</span> <span class="app-name">Levain</span> <span class="app-name">LifeLeft</span> <span class="app-name">Marume</span> <span class="app-name">MemoVault</span> <span class="app-name">MoodPalette</span> <span class="app-name">Nib</span> <span class="app-name">Noisy</span> <span class="app-name">Packwise</span> <span class="app-name">Perch</span> <span class="app-name">PlantPal</span> <span class="app-name">Posturly</span> <span class="app-name">Pour</span> <span class="app-name">ReadFlow</span> <span class="app-name">ShutterDrop</span> <span class="app-name">SkyMood</span> <span class="app-name">StretchFlow</span> <span class="app-name">Strolly</span> <span class="app-name">WearLog</span> <span class="app-name">Wick</span> <span class="app-name">_template</span></p>
       </div>
       <div class="app-group">
-        <p class="app-count"><strong>114</strong> December 2026</p>
-        <p class="app-list"><span class="app-name">Aer</span> <span class="app-name">Agari</span> <span class="app-name">Ago</span> <span class="app-name">Airy</span> <span class="app-name">Anchor</span> <span class="app-name">Aurora</span> <span class="app-name">Beatly</span> <span class="app-name">BookNest</span> <span class="app-name">BreathBox</span> <span class="app-name">BrewRatio</span> <span class="app-name">Caffeinely</span> <span class="app-name">Cardly</span> <span class="app-name">ColorWalk</span> <span class="app-name">CragLog</span> <span class="app-name">Cuply</span> <span class="app-name">Dawnly</span> <span class="app-name">DayLens</span> <span class="app-name">DayShot</span> <span class="app-name">Decibely</span> <span class="app-name">Driftly</span> <span class="app-name">Dusk</span> <span class="app-name">Duskly</span> <span class="app-name">Factly</span> <span class="app-name">FastLog</span> <span class="app-name">Fasty</span> <span class="app-name">FocusPulse</span> <span class="app-name">Freshly</span> <span class="app-name">Gaze</span> <span class="app-name">GlowHour</span> <span class="app-name">GratitudeJar</span> <span class="app-name">Greenly</span> <span class="app-name">Gridly</span> <span class="app-name">Held</span> <span class="app-name">Hone</span> <span class="app-name">Hush</span> <span class="app-name">Hydro</span> <span class="app-name">KakeiboSnap</span> <span class="app-name">Kasaly</span> <span class="app-name">KoeMemo</span> <span class="app-name">LastLog</span> <span class="app-name">Lastly</span> <span class="app-name">LifeFlow</span> <span class="app-name">Lune</span> <span class="app-name">Moodly</span> <span class="app-name">Murmur</span> <span class="app-name">Nines</span> <span class="app-name">Ofuda</span> <span class="app-name">Orderly</span> <span class="app-name">Pacely</span> <span class="app-name">PageMark</span> <span class="app-name">Parkly</span> <span class="app-name">Patch</span> <span class="app-name">Pawly</span> <span class="app-name">Pebble</span> <span class="app-name">PillPal</span> <span class="app-name">Polleny</span> <span class="app-name">Pressly</span> <span class="app-name">Promptly</span> <span class="app-name">Pulsy</span> <span class="app-name">Rainly</span> <span class="app-name">ReceiptBox</span> <span class="app-name">RecipeVault</span> <span class="app-name">Reflexly</span> <span class="app-name">Rentime</span> <span class="app-name">Respire</span> <span class="app-name">Restly</span> <span class="app-name">Rollie</span> <span class="app-name">Rouse</span> <span class="app-name">Routely</span> <span class="app-name">Ruckly</span> <span class="app-name">Scently</span> <span class="app-name">ShelfLife</span> <span class="app-name">Shirabe</span> <span class="app-name">ShoeDay</span> <span class="app-name">Sighly</span> <span class="app-name">Siply</span> <span class="app-name">Skyly</span> <span class="app-name">Slumber</span> <span class="app-name">Soakly</span> <span class="app-name">SoleShot</span> <span class="app-name">Soothe</span> <span class="app-name">Spool</span> <span class="app-name">Steeply</span> <span class="app-name">Stowed</span> <span class="app-name">Stowly</span> <span class="app-name">Streakly</span> <span class="app-name">Stridely</span> <span class="app-name">SubTrack</span> <span class="app-name">SudokuFlow</span> <span class="app-name">SunPath</span> <span class="app-name">SymptomLog</span> <span class="app-name">Tally</span> <span class="app-name">Tankly</span> <span class="app-name">Taply</span> <span class="app-name">Thrice</span> <span class="app-name">Throb</span> <span class="app-name">Tidely</span> <span class="app-name">Til</span> <span class="app-name">TileShift</span> <span class="app-name">Tintly</span> <span class="app-name">TinyJoy</span> <span class="app-name">Tsundo</span> <span class="app-name">Tunely</span> <span class="app-name">UVly</span> <span class="app-name">UnitFlow</span> <span class="app-name">Verso</span> <span class="app-name">Vocably</span> <span class="app-name">Wakely</span> <span class="app-name">Wanderly</span> <span class="app-name">Washly</span> <span class="app-name">Wiggle</span> <span class="app-name">WinLog</span> <span class="app-name">Wordly</span> <span class="app-name">ZenTimer</span></p>
+        <p class="app-count"><strong>115</strong> December 2026</p>
+        <p class="app-list"><span class="app-name">Aer</span> <span class="app-name">Agari</span> <span class="app-name">Ago</span> <span class="app-name">Airy</span> <span class="app-name">Anchor</span> <span class="app-name">Aurora</span> <span class="app-name">Beatly</span> <span class="app-name">BookNest</span> <span class="app-name">BreathBox</span> <span class="app-name">BrewRatio</span> <span class="app-name">Caffeinely</span> <span class="app-name">Cardly</span> <span class="app-name">ColorWalk</span> <span class="app-name">CragLog</span> <span class="app-name">Cuply</span> <span class="app-name">Dawnly</span> <span class="app-name">DayLens</span> <span class="app-name">DayShot</span> <span class="app-name">Decibely</span> <span class="app-name">Driftly</span> <span class="app-name">Dusk</span> <span class="app-name">Duskly</span> <span class="app-name">Factly</span> <span class="app-name">FastLog</span> <span class="app-name">Fasty</span> <span class="app-name">FocusPulse</span> <span class="app-name">Freshly</span> <span class="app-name">Gaze</span> <span class="app-name">GlowHour</span> <span class="app-name">GratitudeJar</span> <span class="app-name">Greenly</span> <span class="app-name">Gridly</span> <span class="app-name">Held</span> <span class="app-name">Hone</span> <span class="app-name">Hush</span> <span class="app-name">Hydro</span> <span class="app-name">KakeiboSnap</span> <span class="app-name">Kasaly</span> <span class="app-name">KoeMemo</span> <span class="app-name">LastLog</span> <span class="app-name">Lastly</span> <span class="app-name">LifeFlow</span> <span class="app-name">Lune</span> <span class="app-name">Moodly</span> <span class="app-name">Murmur</span> <span class="app-name">Nines</span> <span class="app-name">Ofuda</span> <span class="app-name">Orderly</span> <span class="app-name">Pacely</span> <span class="app-name">PageMark</span> <span class="app-name">Parkly</span> <span class="app-name">Patch</span> <span class="app-name">Pawly</span> <span class="app-name">Pebble</span> <span class="app-name">PillPal</span> <span class="app-name">Polleny</span> <span class="app-name">Pressly</span> <span class="app-name">Promptly</span> <span class="app-name">Pulsy</span> <span class="app-name">Rainly</span> <span class="app-name">ReceiptBox</span> <span class="app-name">RecipeVault</span> <span class="app-name">Reflexly</span> <span class="app-name">Rentime</span> <span class="app-name">Respire</span> <span class="app-name">Restly</span> <span class="app-name">Rollie</span> <span class="app-name">Rouse</span> <span class="app-name">Routely</span> <span class="app-name">Ruckly</span> <span class="app-name">Scently</span> <span class="app-name">ShelfLife</span> <span class="app-name">Shirabe</span> <span class="app-name">ShoeDay</span> <span class="app-name">Sighly</span> <span class="app-name">Siply</span> <span class="app-name">Skyly</span> <span class="app-name">Slumber</span> <span class="app-name">Soakly</span> <span class="app-name">SoleShot</span> <span class="app-name">Soothe</span> <span class="app-name">Spool</span> <span class="app-name">Steeply</span> <span class="app-name">Stowed</span> <span class="app-name">Stowly</span> <span class="app-name">Streakly</span> <span class="app-name">Stridely</span> <span class="app-name">SubTrack</span> <span class="app-name">SudokuFlow</span> <span class="app-name">SunPath</span> <span class="app-name">SymptomLog</span> <span class="app-name">Tally</span> <span class="app-name">Tankly</span> <span class="app-name">Taply</span> <span class="app-name">Thrice</span> <span class="app-name">Throb</span> <span class="app-name">Tidely</span> <span class="app-name">Til</span> <span class="app-name">TileShift</span> <span class="app-name">Tintly</span> <span class="app-name">TinyJoy</span> <span class="app-name">Tsundo</span> <span class="app-name">Tunely</span> <span class="app-name">UVly</span> <span class="app-name">UnitFlow</span> <span class="app-name">Verso</span> <span class="app-name">Vocably</span> <span class="app-name">Wakely</span> <span class="app-name">Wanderly</span> <span class="app-name">Warrantly</span> <span class="app-name">Washly</span> <span class="app-name">Wiggle</span> <span class="app-name">WinLog</span> <span class="app-name">Wordly</span> <span class="app-name">ZenTimer</span></p>
       </div>
     </div>
   </section>

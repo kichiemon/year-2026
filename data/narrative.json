@@ -1,9 +1,9 @@
 {
-  "headline": "146 apps scaffolded. 0 on sale.",
-  "dek": "Two are with Apple in review. Everything else is a queue, and the queue is what one machine logged in 2026.",
+  "headline": "{live_in_dir} of {scaffolded} apps are live on the App Store.",
+  "dek": "Seven are live on the developer account in total, {live_2026} of them released in 2026. These two arrived in the last six weeks; the rest is a queue, and the queue is what one machine logged.",
   "intro": [
-    "I build small iOS apps. For most of 2026 the bottleneck was the building itself: one app could take a weekend. From November that changed. A scaffolding loop turned out a new app roughly every day, and the queue of unfinished ones grew faster than I could screenshot, write copy for and submit.",
-    "So this page starts at the end of the pipeline and works backwards. What is actually listed, what is waiting on Apple, and only then the sessions, tokens and cron jobs that explain why the queue looks the way it does.",
-    "Most of what the machine produced is not for sale, and that is the first thing this page says."
+    "I build small iOS apps. Through most of 2026 each one took a weekend of my own time. In November a scaffolding loop started turning out a new app roughly every day: {scaffolded} since, which is more than I could screenshot, write copy for and submit.",
+    "{live} apps are live on the account now, {live_2026} of them released in 2026. The directory at apps.kichiemon.dev holds {listed} entries and had Caffeinely marked as in review and SudokuFlow as unlisted, though both had been on sale since November; that page now reads its statuses from the App Store lookup API instead.",
+    "So the page leads with what is actually listed. The sessions, tokens and cron jobs below explain how the queue got that long; they are not the achievement."
   ]
 }

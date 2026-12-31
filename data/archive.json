@@ -1,18 +1,18 @@
 {
   "year": 2026,
-  "generated_at": "2026-12-31T10:20:33",
+  "generated_at": "2026-12-31T13:15:10",
   "stats": {
-    "agent_sessions": 5597,
-    "agent_messages": 433587,
-    "tool_calls": 218569,
-    "input_tokens": 1102146622,
-    "output_tokens": 102966226,
+    "agent_sessions": 5612,
+    "agent_messages": 434920,
+    "tool_calls": 219263,
+    "input_tokens": 1105691889,
+    "output_tokens": 103337601,
     "cron_jobs": {
       "total": 150,
       "enabled": 106
     },
     "skills": 437,
-    "apps_scaffolded": 146,
+    "apps_scaffolded": 147,
     "repos": 86
   },
   "months": [
@@ -50,11 +50,11 @@
     },
     {
       "month": "2026-12",
-      "sessions": 2120,
-      "messages": 151004,
-      "tool_calls": 76068,
-      "input_tokens": 369188259,
-      "output_tokens": 30148255
+      "sessions": 2135,
+      "messages": 152337,
+      "tool_calls": 76762,
+      "input_tokens": 372733526,
+      "output_tokens": 30519630
     }
   ],
   "daily_apps": [
@@ -207,6 +207,7 @@
         "Vocably",
         "Wakely",
         "Wanderly",
+        "Warrantly",
         "Washly",
         "Wiggle",
         "WinLog",
@@ -217,74 +218,159 @@
   ],
   "app_directory": [
     {
-      "name": "Rentime",
-      "tagline": "賃貸の更新日を、逆算する。",
-      "status": "現在ストア未掲載"
-    },
-    {
-      "name": "Agari",
-      "tagline": "麻雀の点数計算と符。",
-      "status": "現在ストア未掲載"
-    },
-    {
-      "name": "Tsundo",
-      "tagline": "積んだ本と、待たせた日数を数える。",
-      "status": "現在ストア未掲載"
-    },
-    {
-      "name": "Shirabe",
-      "tagline": "三味線の調弦だけ、30秒で。",
-      "status": "現在ストア未掲載"
-    },
-    {
-      "name": "One Take",
-      "tagline": "台本を貼って、タップして、ワンテイクで撮る。",
-      "status": "App Store 審査中"
-    },
-    {
       "name": "Caffeinely",
       "tagline": "22時に飲んだコーヒーが、何時に抜けるか。",
-      "status": "App Store 審査中"
+      "status": "App Store で配信中",
+      "status_en": "Live on the App Store",
+      "store_url": "https://apps.apple.com/jp/app/caffeinely-%E3%82%AB%E3%83%95%E3%82%A7%E3%82%A4%E3%83%B3%E7%AE%A1%E7%90%86/id6830730067?uo=4",
+      "version": "1.0.2",
+      "released": "2026-11-16"
     },
     {
       "name": "Nines",
       "tagline": "紙のスコアカードを、そのまま。",
-      "status": "現在ストア未掲載"
+      "status": "現在ストア未掲載",
+      "status_en": "Not on the App Store"
     },
     {
       "name": "SudokuFlow",
       "tagline": "1問だけ、静かに解く。",
-      "status": "現在ストア未掲載"
+      "status": "App Store で配信中",
+      "status_en": "Live on the App Store",
+      "store_url": "https://apps.apple.com/jp/app/%E6%95%B0%E7%8B%AC-%E3%83%8A%E3%83%B3%E3%83%97%E3%83%AC-sudokuflow/id6834471386?uo=4",
+      "version": "1.1.0",
+      "released": "2026-11-23"
     },
     {
       "name": "TileShift",
       "tagline": "余計なものを削ったスライドパズル。",
-      "status": "現在ストア未掲載"
+      "status": "現在ストア未掲載",
+      "status_en": "Not on the App Store"
     },
     {
       "name": "Verso",
       "tagline": "名刺の裏に、ひとこと。",
-      "status": "現在ストア未掲載"
+      "status": "現在ストア未掲載",
+      "status_en": "Not on the App Store"
     },
     {
       "name": "Driftly",
       "tagline": "機械式時計の日差を、数字で。",
-      "status": "現在ストア未掲載"
+      "status": "現在ストア未掲載",
+      "status_en": "Not on the App Store"
+    },
+    {
+      "name": "Rentime",
+      "tagline": "賃貸の更新日を、逆算する。",
+      "status": "現在ストア未掲載",
+      "status_en": "Not on the App Store"
+    },
+    {
+      "name": "Agari",
+      "tagline": "麻雀の点数計算と符。",
+      "status": "現在ストア未掲載",
+      "status_en": "Not on the App Store"
+    },
+    {
+      "name": "Tsundo",
+      "tagline": "積んだ本と、待たせた日数を数える。",
+      "status": "現在ストア未掲載",
+      "status_en": "Not on the App Store"
+    },
+    {
+      "name": "Shirabe",
+      "tagline": "三味線の調弦だけ、30秒で。",
+      "status": "現在ストア未掲載",
+      "status_en": "Not on the App Store"
+    },
+    {
+      "name": "One Take",
+      "tagline": "台本を貼って、タップして、ワンテイクで撮る。",
+      "status": "App Store 審査中",
+      "status_en": "App Store 審査中"
     },
     {
       "name": "OFUDA",
       "tagline": "札を合わせ、夜を祓え。",
-      "status": "現在ストア未掲載"
+      "status": "現在ストア未掲載",
+      "status_en": "Not on the App Store"
     },
     {
       "name": "Wiggle",
       "tagline": "抜けた乳歯を、10秒で。",
-      "status": "現在ストア未掲載"
+      "status": "現在ストア未掲載",
+      "status_en": "Not on the App Store"
     },
     {
       "name": "Hone",
       "tagline": "この包丁、何度で研ぐ？",
-      "status": "現在ストア未掲載"
+      "status": "現在ストア未掲載",
+      "status_en": "Not on the App Store"
+    }
+  ],
+  "app_store": [
+    {
+      "trackId": 6834471386,
+      "name": "数独 ナンプレ SudokuFlow",
+      "bundleId": "dev.kichiemon.sudokuflow",
+      "version": "1.1.0",
+      "released": "2026-11-23",
+      "price": 0.0,
+      "url": "https://apps.apple.com/jp/app/%E6%95%B0%E7%8B%AC-%E3%83%8A%E3%83%B3%E3%83%97%E3%83%AC-sudokuflow/id6834471386?uo=4"
+    },
+    {
+      "trackId": 6830730067,
+      "name": "Caffeinely - カフェイン管理",
+      "bundleId": "com.kichiemon.caffeinely",
+      "version": "1.0.2",
+      "released": "2026-11-16",
+      "price": 0.0,
+      "url": "https://apps.apple.com/jp/app/caffeinely-%E3%82%AB%E3%83%95%E3%82%A7%E3%82%A4%E3%83%B3%E7%AE%A1%E7%90%86/id6830730067?uo=4"
+    },
+    {
+      "trackId": 6787449396,
+      "name": "Kanapp - 総合文字学習となぞり書き",
+      "bundleId": "dev.kichiemon.kanapp",
+      "version": "2.0",
+      "released": "2026-09-03",
+      "price": 0.0,
+      "url": "https://apps.apple.com/jp/app/kanapp-%E7%B7%8F%E5%90%88%E6%96%87%E5%AD%97%E5%AD%A6%E7%BF%92%E3%81%A8%E3%81%AA%E3%81%9E%E3%82%8A%E6%9B%B8%E3%81%8D/id6787449396?uo=4"
+    },
+    {
+      "trackId": 6755651516,
+      "name": "AIぬりえメーカー 写真で簡単変換",
+      "bundleId": "io.qzz.kichiemon.Colorea",
+      "version": "1.6",
+      "released": "2026-02-12",
+      "price": 0.0,
+      "url": "https://apps.apple.com/jp/app/ai%E3%81%AC%E3%82%8A%E3%81%88%E3%83%A1%E3%83%BC%E3%82%AB%E3%83%BC-%E5%86%99%E7%9C%9F%E3%81%A7%E7%B0%A1%E5%8D%98%E5%A4%89%E6%8F%9B/id6755651516?uo=4"
+    },
+    {
+      "trackId": 6758532855,
+      "name": "食事記録：ごはん帳",
+      "bundleId": "io.qzz.kichiemon.KidsFooding",
+      "version": "4.1",
+      "released": "2026-02-10",
+      "price": 0.0,
+      "url": "https://apps.apple.com/jp/app/%E9%A3%9F%E4%BA%8B%E8%A8%98%E9%8C%B2-%E3%81%94%E3%81%AF%E3%82%93%E5%B8%B3/id6758532855?uo=4"
+    },
+    {
+      "trackId": 6752866197,
+      "name": "ツインマーク・アリーナ",
+      "bundleId": "io.qzz.kichiemon.XsOs",
+      "version": "1.13.2",
+      "released": "2025-11-10",
+      "price": 0.0,
+      "url": "https://apps.apple.com/jp/app/%E3%83%84%E3%82%A4%E3%83%B3%E3%83%9E%E3%83%BC%E3%82%AF-%E3%82%A2%E3%83%AA%E3%83%BC%E3%83%8A/id6752866197?uo=4"
+    },
+    {
+      "trackId": 6752220613,
+      "name": "ブロックパズル - Block Harmonics",
+      "bundleId": "jp.kichiemon.blockharmonics",
+      "version": "0.1.16",
+      "released": "2025-09-22",
+      "price": 0.0,
+      "url": "https://apps.apple.com/jp/app/%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF%E3%83%91%E3%82%BA%E3%83%AB-block-harmonics/id6752220613?uo=4"
     }
   ],
   "sites": [

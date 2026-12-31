@@ -54,17 +54,20 @@ months = ARCHIVE["months"]
 peak = max(m["tool_calls"] for m in months) or 1
 
 dir_apps = ARCHIVE["app_directory"]
-in_review = [a for a in dir_apps if "審査" in a["status"]]
-not_listed = [a for a in dir_apps if "審査" not in a["status"]]
-live = 0
+in_review = [a for a in dir_apps if a["status_en"] == "App Store 審査中"]
+live_in_dir = [a for a in dir_apps if a["status_en"] == "Live on the App Store"]
+not_listed = [a for a in dir_apps if a["status_en"] == "Not on the App Store"]
+app_store = ARCHIVE["app_store"]
+live = len(app_store)
+live_2026 = [a for a in app_store if a["released"].startswith("2026")]
 scaffolded = stats["apps_scaffolded"]
 
 # --- the funnel: what happened to the apps, computed from the archive
 funnel_src = [
     (scaffolded, "iOS apps scaffolded", "Nov–Dec"),
     (len(dir_apps), "listed on apps.kichiemon.dev", ""),
-    (len(in_review), "in App Store review", "— " + ", ".join(a["name"] for a in in_review)),
-    (live, "live on the App Store", ""),
+    (len(live_in_dir), "live on the App Store",
+     "— " + ", ".join(a["name"] for a in live_in_dir)),
 ]
 funnel_rows = []
 for count, label, note in funnel_src:
@@ -119,13 +122,29 @@ for group in ARCHIVE["daily_apps"]:
       </div>""")
 
 # --- directory
+def store_cell(a) -> str:
+    label = esc(a["status_en"])
+    if a.get("store_url"):
+        return f'<a href="{esc(a["store_url"])}" rel="noopener">{label}</a>'
+    return label
+
+
 dir_rows = "".join(
     f"""
       <tr>
         <th scope="row">{esc(a['name'])}</th>
         <td class="tagline" lang="ja">{esc(a['tagline'])}</td>
-        <td class="status{' is-review' if '審査' in a['status'] else ''}">{esc(STATUS_EN.get(a['status'], a['status']))}</td>
+        <td class="status{' is-live' if a.get('store_url') else (' is-review' if '審査' in a['status'] else '')}">{store_cell(a)}</td>
       </tr>""" for a in dir_apps)
+
+store_rows = "".join(
+    f"""
+      <tr>
+        <th scope="row"><a href="{esc(a['url'])}" rel="noopener">{esc(a['name'])}</a></th>
+        <td class="num-ish">{esc(a['released'])}</td>
+        <td class="num-ish">{esc(a['version'])}</td>
+        <td class="num-ish">{'Free' if not a['price'] else esc(str(a['price']))}</td>
+      </tr>""" for a in app_store)
 
 sites = "".join(
     f"""
@@ -141,7 +160,14 @@ tools = "".join(
         <span>{esc(t['what'])}</span>
       </li>""" for t in ARCHIVE["tools"])
 
-intro_html = "".join("<p>" + esc(p) + "</p>" for p in NARR["intro"] if p.strip())
+# narrative may reference live counts; fill them from the archive so prose and
+# numbers can never drift apart
+FILL = {"scaffolded": n(scaffolded), "live": str(live), "live_2026": str(len(live_2026)),
+        "live_in_dir": str(len(live_in_dir)),
+        "in_review": str(len(in_review)), "listed": str(len(dir_apps))}
+headline = NARR["headline"].format_map(FILL)
+dek = NARR["dek"].format_map(FILL)
+intro_html = "".join("<p>" + esc(p.format_map(FILL)) + "</p>" for p in NARR["intro"] if p.strip())
 
 machine = [
     (n(stats["agent_sessions"]), "sessions"),
@@ -159,8 +185,8 @@ PAGE = f"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(NARR['headline'])} — 2026 archive</title>
-<meta name="description" content="{esc(NARR['dek'])}">
+<title>{esc(headline)} — 2026 archive</title>
+<meta name="description" content="{esc(dek)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,600;1,6..72,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -292,6 +318,9 @@ PAGE = f"""<!DOCTYPE html>
   }}
   .tagline {{ font-family: "Newsreader", serif; color: var(--ink-soft); }}
   .status.is-review {{ color: var(--accent); }}
+  .status.is-live a {{ color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent); }}
+  .status.is-live a:hover {{ color: var(--accent); }}
+  .num-ish {{ font-family: "IBM Plex Mono", monospace; font-size: 0.84rem; color: var(--ink-soft); white-space: nowrap; }}
   .status {{ font-family: "IBM Plex Mono", monospace; font-size: 0.76rem; color: var(--mute); white-space: nowrap; }}
 
   /* ---------- apps wall ---------- */
@@ -349,8 +378,8 @@ PAGE = f"""<!DOCTYPE html>
       <span>2026 archive</span>
       <span>kichiemon.dev</span>
     </div>
-    <h1>{esc(NARR['headline'])}</h1>
-    <p class="dek">{esc(NARR['dek'])}</p>
+    <h1>{esc(headline)}</h1>
+    <p class="dek">{esc(dek)}</p>
     <div class="funnel">{''.join(funnel_rows)}
     </div>
   </div>
@@ -367,13 +396,28 @@ PAGE = f"""<!DOCTYPE html>
       <table>
         <caption>Directory entries with their App Store status on 2026-12-31. Taglines are the Japanese copy shipped with each app.</caption>
         <thead>
-          <tr><th scope="col">App</th><th scope="col">What it does</th><th scope="col">Status</th></tr>
+          <tr><th scope="col">App</th><th scope="col">Tagline</th><th scope="col">Status</th></tr>
         </thead>
         <tbody>{dir_rows}
         </tbody>
       </table>
     </div>
-    <p class="note">{len(not_listed)} of the {len(dir_apps)} are not on the App Store yet. {esc(', '.join(a['name'] for a in in_review))} are with Apple. Nothing else from the {n(scaffolded)} scaffolded apps has a public listing.</p>
+    <p class="note">{len(not_listed)} of the {len(dir_apps)} are not on the App Store yet, {len(in_review)} is with Apple ({esc(', '.join(a['name'] for a in in_review))}), and {len(live_in_dir)} are live.</p>
+  </section>
+
+  <section aria-labelledby="h-live">
+    <h2 id="h-live">On the App Store now</h2>
+    <div class="table-wrap">
+      <table>
+        <caption>Every app live under the developer account, read from the App Store lookup API on {esc(ARCHIVE['generated_at'][:10])}.</caption>
+        <thead>
+          <tr><th scope="col">App</th><th scope="col">Released</th><th scope="col">Version</th><th scope="col">Price</th></tr>
+        </thead>
+        <tbody>{store_rows}
+        </tbody>
+      </table>
+    </div>
+    <p class="note">{n(scaffolded - len(live_in_dir))} of the {n(scaffolded)} scaffolded apps are not on the App Store. The other {live - len(live_in_dir)} live apps on this account were released before the scaffolding loop, {live - 2} of them in 2026.</p>
   </section>
 
   <section aria-labelledby="h-machine">
