@@ -79,3 +79,5 @@ Gemini writes the lead copy through `scripts/narrate.py`, which is called with t
 It is constrained twice. The model may not type a number — only `{placeholder}` tokens that the build resolves from `data/archive.json`, and zero digits in the month lines — and the prompt forbids invented facts and marketing language. It runs twice over: once for the lead copy, and once for the five month readings that sit under the activity table, which are pure interpretation of numbers already printed above them.
 
 The draft is then edited by hand. Both halves are in the repo: `narrate.py` regenerates the draft, and `data/narrative.json` is the committed result.
+
+![The five month lines Gemini wrote, sitting under the table they were written from](https://raw.githubusercontent.com/kichiemon/year-2026/main/docs/desktop-months.png)
